@@ -78,6 +78,10 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          # Turn Pages on (Source: GitHub Actions) if it is not enabled yet,
+          # so the first run deploys without a manual settings change.
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

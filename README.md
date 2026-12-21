@@ -162,7 +162,7 @@ The included workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.
 To enable it on your fork or repository:
 
 1. Push the project to GitHub with `main` as the default branch.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**. (If you forget, the workflow asks GitHub to enable Pages automatically on its first run; doing it in Settings is still the reliable option for organisation repos with restricted Pages settings.)
 3. Optionally add repository **Variables** named like the `VITE_*_URL` entries above to bake in DevFoundy app defaults.
 4. For a custom domain or a user site (`you.github.io`), set `BASE_PATH=/` in the workflow's build step (and point the domain at Pages as usual).
 
