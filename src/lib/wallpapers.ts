@@ -88,9 +88,19 @@ export const WALLPAPER_PRESETS: WallpaperPreset[] = [
     mood: 'Quiet · monochrome',
     swatch: '#222226',
     css: [
-      'radial-gradient(ellipse 70% 54% at 16% 10%, rgba(255, 255, 255, 0.1), transparent 62%)',
-      'radial-gradient(ellipse 55% 55% at 88% 92%, rgba(255, 255, 255, 0.06), transparent 66%)',
-      'linear-gradient(150deg, #1c1c20 0%, #111114 56%, #0a0a0c 100%)',
+      'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.045), transparent 70%)',
+      'linear-gradient(180deg, #121214 0%, #0c0c0e 100%)',
+    ].join(', '),
+  },
+  {
+    id: 'paper',
+    name: 'Paper',
+    mood: 'Light · neutral',
+    swatch: '#f3f2f0',
+    light: true,
+    css: [
+      'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.9), transparent 70%)',
+      'linear-gradient(180deg, #f5f4f2 0%, #eceae7 100%)',
     ].join(', '),
   },
   {

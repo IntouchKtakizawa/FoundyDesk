@@ -24,15 +24,15 @@ export function TimerWidget({ config, elementId }: WidgetProps<'timer'>) {
   const circumference = 2 * Math.PI * 46;
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-[22px] border border-white/10 bg-[rgba(14,14,20,0.54)] px-3 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_18px_40px_-24px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-      <div className="flex flex-none items-center gap-1.5 text-white/60">
-        <TimerIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-        <span className="max-w-[160px] truncate text-[11px] font-bold uppercase tracking-[0.14em]">{config.title || 'Timer'}</span>
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 fd-card px-3 py-3 text-center">
+      <div className="flex flex-none items-center gap-1.5 text-ink/60">
+        <TimerIcon className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        <span className="max-w-[160px] truncate text-[12px] font-medium">{config.title || 'Timer'}</span>
       </div>
 
       <div className="relative flex min-h-0 w-full flex-1 items-center justify-center">
         <svg viewBox="0 0 100 100" className="h-full max-h-[150px] w-auto max-w-full -rotate-90" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="4" />
+          <circle cx="50" cy="50" r="46" fill="none" stroke="var(--line-strong)" strokeWidth="4" />
           <circle
             cx="50"
             cy="50"
@@ -48,13 +48,13 @@ export function TimerWidget({ config, elementId }: WidgetProps<'timer'>) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-0.5">
           <span
-            className={cx('font-mono text-[clamp(22px,26cqw,40px)] font-semibold leading-none tabular-nums tracking-[-0.04em]', completed ? 'text-accent' : 'text-white')}
+            className={cx(' text-[clamp(18px,20cqw,30px)] font-medium leading-none tabular-nums tracking-[-0.04em]', completed ? 'text-accent' : 'text-ink')}
             role="timer"
             aria-label={`${Math.floor(timer.remainingSeconds / 60)} minutes ${timer.remainingSeconds % 60} seconds remaining`}
           >
             {formatTimer(timer.remainingSeconds)}
           </span>
-          <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/45" aria-live="polite">
+          <span className="hidden text-[10.5px] font-medium text-ink/45 [@container(min-height:190px)]:block" aria-live="polite">
             {completed ? 'Complete' : timer.running ? 'Focusing' : timer.remainingSeconds < timer.durationSeconds ? 'Paused' : `${config.defaultMinutes} min`}
           </span>
         </div>
@@ -65,7 +65,7 @@ export function TimerWidget({ config, elementId }: WidgetProps<'timer'>) {
           type="button"
           onClick={() => timer.toggle()}
           aria-label={timer.running ? 'Pause timer' : 'Start timer'}
-          className="flex h-9 items-center gap-1.5 rounded-xl bg-accent px-3.5 text-[12.5px] font-bold text-accent-fg transition-[filter,transform] duration-150 hover:brightness-110 active:scale-95"
+          className="flex h-9 items-center gap-1.5 rounded-md bg-ink/10 px-3 text-[12.5px] font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-ink/15 active:scale-95"
         >
           {timer.running ? <Pause className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true" />}
           {timer.running ? 'Pause' : completed ? 'Again' : 'Start'}
@@ -74,7 +74,7 @@ export function TimerWidget({ config, elementId }: WidgetProps<'timer'>) {
           type="button"
           onClick={() => timer.reset()}
           aria-label="Reset timer"
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] text-white/75 transition-colors hover:bg-white/12 hover:text-white active:scale-95"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink/12 bg-ink/[0.06] text-ink/75 transition-colors hover:bg-ink/12 hover:text-ink active:scale-95"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

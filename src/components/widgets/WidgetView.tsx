@@ -95,7 +95,7 @@ export function WidgetView({ element, editMode }: { element: WidgetElement; edit
         className={cx(
           'h-full w-full overflow-hidden',
           sharedCard &&
-            'rounded-[22px] border border-white/10 bg-[rgba(15,15,22,0.56)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_44px_-24px_rgba(0,0,0,0.7)] backdrop-blur-xl',
+            'fd-card',
         )}
         style={{ containerType: 'size' }}
       >
@@ -103,8 +103,8 @@ export function WidgetView({ element, editMode }: { element: WidgetElement; edit
       </div>
 
       {editMode ? (
-        <div className="absolute right-2 top-2 z-20 flex items-center gap-0.5 rounded-lg border border-line bg-[rgba(12,12,18,0.72)] p-0.5 text-white/70 shadow-lg backdrop-blur-md">
-          <span className="hidden h-6 w-5 items-center justify-center text-white/35 sm:flex" title="Drag to move">
+        <div className="absolute -top-2.5 right-2 z-20 flex items-center gap-0.5 rounded-md opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100 border border-line bg-[rgba(12,12,18,0.72)] p-0.5 text-ink/70 shadow-lg backdrop-blur-md">
+          <span className="hidden h-6 w-5 items-center justify-center text-ink/35 sm:flex" title="Drag to move">
             <GripVertical className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <button
@@ -116,7 +116,7 @@ export function WidgetView({ element, editMode }: { element: WidgetElement; edit
               event.stopPropagation();
               openWidgetConfig(element.id);
             }}
-            className="flex h-6 w-6 items-center justify-center rounded-md text-white/70 transition-colors hover:bg-white/12 hover:text-white"
+            className="flex h-6 w-6 items-center justify-center rounded-md text-ink/70 transition-colors hover:bg-ink/12 hover:text-ink"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

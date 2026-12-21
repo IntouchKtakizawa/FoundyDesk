@@ -168,7 +168,7 @@ export function SettingsPanel() {
             <Palette className="h-3.5 w-3.5" aria-hidden="true" />
             Appearance
           </h3>
-          <div className="space-y-4 rounded-2xl border border-line bg-surface-3/40 p-4">
+          <div className="space-y-4 rounded-xl border border-line bg-surface-3/40 p-4">
             <div>
               <p className="field-label">Accent colour</p>
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Accent colour">
@@ -183,11 +183,11 @@ export function SettingsPanel() {
                       onClick={() => setSetting('accent', color)}
                       style={{ backgroundColor: color }}
                       className={cx(
-                        'flex h-7 w-7 items-center justify-center rounded-lg border transition-transform hover:scale-110',
-                        active ? 'border-white ring-2 ring-accent' : 'border-white/15',
+                        'flex h-7 w-7 items-center justify-center rounded-md border transition-transform hover:scale-110',
+                        active ? 'border-white ring-2 ring-accent' : 'border-ink/15',
                       )}
                     >
-                      {active ? <Check className="h-3.5 w-3.5 text-white mix-blend-difference" aria-hidden="true" /> : null}
+                      {active ? <Check className="h-3.5 w-3.5 text-ink mix-blend-difference" aria-hidden="true" /> : null}
                     </button>
                   );
                 })}
@@ -197,7 +197,7 @@ export function SettingsPanel() {
                     aria-label="Custom accent colour"
                     value={accent}
                     onChange={(event) => setSetting('accent', normalizeHex(event.target.value, accent))}
-                    className="h-8 w-10 cursor-pointer rounded-lg border border-line bg-transparent p-0.5"
+                    className="h-8 w-10 cursor-pointer rounded-md border border-line bg-transparent p-0.5"
                   />
                   <span className="font-mono">{accent}</span>
                 </label>
@@ -228,7 +228,7 @@ export function SettingsPanel() {
             <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
             Canvas & motion
           </h3>
-          <div className="space-y-4 rounded-2xl border border-line bg-surface-3/40 p-4">
+          <div className="space-y-4 rounded-xl border border-line bg-surface-3/40 p-4">
             <Switch
               label="Show grid guides in edit mode"
               description="A subtle grid that lines up with where elements snap when you drag them."
@@ -251,7 +251,7 @@ export function SettingsPanel() {
             <Database className="h-3.5 w-3.5" aria-hidden="true" />
             Backup & restore
           </h3>
-          <div className="space-y-3 rounded-2xl border border-line bg-surface-3/40 p-4">
+          <div className="space-y-3 rounded-xl border border-line bg-surface-3/40 p-4">
             <p className="text-xs leading-relaxed text-muted">
               Everything lives in this browser only. Export a backup file to move your workspace to another browser or device, or to keep a safe copy
               before clearing site data.
@@ -291,7 +291,7 @@ export function SettingsPanel() {
         {/* Storage status */}
         <section>
           <h3 className="section-label mb-2">Storage</h3>
-          <dl className="grid gap-2 rounded-2xl border border-line bg-surface-3/40 p-4 text-[13px] sm:grid-cols-2">
+          <dl className="grid gap-2 rounded-xl border border-line bg-surface-3/40 p-4 text-[13px] sm:grid-cols-2">
             <div className="flex items-center justify-between gap-3 sm:col-span-2">
               <dt className="text-muted">Autosave</dt>
               <dd className="flex items-center gap-1.5 font-semibold">

@@ -104,7 +104,7 @@ export function LayersPanel() {
                 key={element.id}
                 data-testid={`layer-row-${element.id}`}
                 className={cx(
-                  'flex items-center gap-1.5 rounded-2xl border p-1.5 pl-2 transition-colors',
+                  'flex items-center gap-1.5 rounded-xl border p-1.5 pl-2 transition-colors',
                   selected ? 'border-accent/60 bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]' : 'border-line bg-surface-3/30 hover:bg-surface-3/60',
                 )}
               >
@@ -115,9 +115,9 @@ export function LayersPanel() {
                     selectElement(element.id);
                   }}
                   aria-pressed={selected}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-1 py-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1 py-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-surface-2 text-ink">
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-md bg-surface-2 text-ink">
                     <IconGlyph icon={elementIcon(element)} className="h-4 w-4" emojiClassName="text-[16px]" />
                   </span>
                   <span className="min-w-0 flex-1">

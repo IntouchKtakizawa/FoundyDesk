@@ -101,14 +101,14 @@ export const ElementView = memo(function ElementView({
         'group absolute select-none outline-none',
         editMode && canDrag && 'cursor-grab active:cursor-grabbing',
         editMode && element.locked && 'cursor-not-allowed',
-        editMode && 'rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent',
+        editMode && 'rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent',
         (resizing || lifted) && 'pointer-events-none',
       )}
     >
       <div
         className={cx(
-          'h-full w-full rounded-[22px] transition-[box-shadow,filter,transform] duration-150',
-          lifted && 'brightness-110 drop-shadow-[0_28px_36px_rgba(0,0,0,0.6)]',
+          'h-full w-full rounded-xl transition-[box-shadow,filter,transform] duration-150',
+          lifted && 'drop-shadow-[0_14px_20px_rgba(0,0,0,0.35)]',
           selected && editMode && 'ring-offset-0',
         )}
       >
@@ -133,7 +133,7 @@ export const ElementView = memo(function ElementView({
       </div>
 
       {editMode && element.locked ? (
-        <span className="pointer-events-none absolute right-2 top-2 z-20 flex h-6 w-6 items-center justify-center rounded-lg border border-white/15 bg-[rgba(12,12,18,0.75)] text-white/70 backdrop-blur-md">
+        <span className="pointer-events-none absolute right-2 top-2 z-20 flex h-6 w-6 items-center justify-center rounded-md border border-line-strong bg-card text-ink/70">
           <Lock className="h-3 w-3" aria-hidden="true" />
         </span>
       ) : null}
@@ -148,10 +148,10 @@ const WidgetView = lazy(async () => {
 });
 
 function WidgetFallback() {
-  return <div className="h-full w-full animate-pulse-soft rounded-[22px] border border-white/10 bg-[rgba(15,15,22,0.5)]" aria-hidden="true" />;
+  return <div className="h-full w-full animate-pulse-soft rounded-xl border border-line bg-card" aria-hidden="true" />;
 }
 
-function LazyWidget({ element, editMode }: { element: WidgetElement; editMode: boolean }) {
+export function LazyWidget({ element, editMode }: { element: WidgetElement; editMode: boolean }) {
   return (
     <Suspense fallback={<WidgetFallback />}>
       <WidgetView element={element} editMode={editMode} />

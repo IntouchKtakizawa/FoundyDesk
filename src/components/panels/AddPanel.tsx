@@ -24,7 +24,7 @@ function CardButton({ onClick, testId, children }: { onClick: () => void; testId
       onClick={onClick}
       data-testid={testId}
       className={cx(
-        'group flex w-full items-center gap-3 rounded-2xl border border-line bg-surface-3/40 p-3 text-left transition-all duration-150',
+        'group flex w-full items-center gap-3 rounded-xl border border-line bg-surface-3/40 p-3 text-left transition-all duration-150',
         'hover:-translate-y-0.5 hover:border-accent/60 hover:bg-surface-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
       )}
     >
@@ -80,16 +80,16 @@ export function AddPanel() {
               const actionLabel = preset.config.action ? ACTION_DEFINITIONS[preset.config.action.type].label : 'Action';
               return (
                 <CardButton key={preset.id} onClick={() => addButton(preset.id)} testId={`add-button-preset-${preset.id}`}>
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--accent)_18%,transparent)] text-accent">
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-ink/[0.07] text-ink-2">
                     <IconGlyph icon={icon} className="h-5 w-5" emojiClassName="text-[22px]" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-ink">{preset.label}</span>
+                    <span className="block truncate text-sm font-semibold text-ink">{preset.label}</span>
                     <span className="mt-0.5 block truncate text-xs text-muted">
                       {preset.config.description || actionLabel} · {preset.size.w}×{preset.size.h}
                     </span>
                   </span>
-                  <Plus className="h-4 w-4 flex-none text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+                  <Plus className="h-4 w-4 flex-none text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
                 </CardButton>
               );
             })}
@@ -105,14 +105,14 @@ export function AddPanel() {
               const item = WIDGET_CATALOG[type];
               return (
                 <CardButton key={type} onClick={() => addWidget(type)} testId={`add-widget-${type}`}>
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-surface-3 text-ink">
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-surface-3 text-ink">
                     <IconGlyph icon={{ type: 'lucide', name: item.icon }} className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-ink">{item.name}</span>
+                    <span className="block truncate text-sm font-semibold text-ink">{item.name}</span>
                     <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted">{item.description}</span>
                   </span>
-                  <Plus className="h-4 w-4 flex-none text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+                  <Plus className="h-4 w-4 flex-none text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
                 </CardButton>
               );
             })}
@@ -129,16 +129,16 @@ export function AddPanel() {
             {STARTER_TEMPLATES.map((template) => (
               <CardButton key={template.id} onClick={() => addTemplate(template.id)} testId={`add-template-${template.id}`}>
                 <span
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl text-white"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-xl text-ink"
                   style={{ background: `linear-gradient(140deg, ${template.accent}, color-mix(in srgb, ${template.accent} 55%, #000))` }}
                 >
                   <IconGlyph icon={{ type: 'lucide', name: template.icon }} className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-ink">{template.name}</span>
+                  <span className="block truncate text-sm font-semibold text-ink">{template.name}</span>
                   <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted">{template.description}</span>
                 </span>
-                <LayoutGrid className="h-4 w-4 flex-none text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+                <LayoutGrid className="h-4 w-4 flex-none text-muted transition-colors group-hover:text-ink" aria-hidden="true" />
               </CardButton>
             ))}
           </div>

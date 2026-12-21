@@ -18,19 +18,19 @@ type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-accent-fg font-semibold shadow-[0_10px_28px_-10px_color-mix(in_srgb,var(--accent)_80%,transparent)] hover:brightness-110 active:brightness-95',
-  secondary: 'glass-strong text-ink hover:bg-surface-3',
-  ghost: 'text-muted hover:text-ink hover:bg-surface-3',
+    'bg-accent text-accent-fg font-semibold hover:brightness-105 active:brightness-95',
+  secondary: 'border border-line-strong bg-ink/[0.04] text-ink hover:bg-ink/[0.08]',
+  ghost: 'text-muted hover:text-ink hover:bg-ink/[0.07]',
   danger: 'bg-[color-mix(in_srgb,var(--danger)_16%,transparent)] text-danger border border-[color-mix(in_srgb,var(--danger)_35%,transparent)] hover:bg-[color-mix(in_srgb,var(--danger)_26%,transparent)]',
-  outline: 'border border-line-strong text-ink hover:bg-surface-3',
+  outline: 'border border-line-strong text-ink hover:bg-ink/[0.06]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-9 px-3.5 text-sm gap-2 rounded-xl',
-  lg: 'h-11 px-5 text-sm gap-2 rounded-xl',
-  icon: 'h-9 w-9 rounded-xl',
-  'icon-sm': 'h-8 w-8 rounded-lg',
+  sm: 'h-7 px-2.5 text-xs gap-1.5 rounded-md',
+  md: 'h-8 px-3 text-[13px] gap-1.5 rounded-md',
+  lg: 'h-10 px-4 text-sm gap-2 rounded-lg',
+  icon: 'h-8 w-8 rounded-md',
+  'icon-sm': 'h-7 w-7 rounded-md',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -133,7 +133,7 @@ export function Switch({ checked, onChange, label, description, disabled, id }: 
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <label htmlFor={switchId} className="cursor-pointer text-sm font-medium text-ink">
+        <label htmlFor={switchId} className="cursor-pointer text-[13px] font-medium text-ink">
           {label}
         </label>
         {description ? <p className="mt-0.5 text-xs leading-relaxed text-muted">{description}</p> : null}
@@ -147,15 +147,15 @@ export function Switch({ checked, onChange, label, description, disabled, id }: 
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cx(
-          'relative mt-0.5 inline-flex h-6 w-11 flex-none items-center rounded-full border transition-colors duration-200 disabled:opacity-45',
+          'relative mt-0.5 inline-flex h-5 w-9 flex-none items-center rounded-full border transition-colors duration-200 disabled:opacity-45',
           checked ? 'border-transparent bg-accent' : 'border-line-strong bg-surface-3',
         )}
       >
         <span
           aria-hidden="true"
           className={cx(
-            'inline-block h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform duration-200',
-            checked ? 'translate-x-[22px]' : 'translate-x-[3px]',
+            'inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform duration-200',
+            checked ? 'translate-x-[18px]' : 'translate-x-[3px]',
           )}
         />
       </button>
@@ -230,7 +230,7 @@ export function Segmented<T extends string>({ options, value, onChange, ariaLabe
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cx('inline-flex w-full rounded-xl border border-line bg-[color-mix(in_srgb,var(--surface-3)_55%,transparent)] p-1', className)}
+      className={cx('inline-flex w-full rounded-lg border border-line bg-ink/[0.04] p-0.5', className)}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -243,11 +243,11 @@ export function Segmented<T extends string>({ options, value, onChange, ariaLabe
             aria-label={option.ariaLabel}
             onClick={() => onChange(option.value)}
             className={cx(
-              'flex flex-1 items-center justify-center gap-1.5 rounded-lg font-medium transition-all duration-150',
-              size === 'sm' ? 'h-7 px-2 text-xs' : 'h-8 px-2.5 text-[13px]',
+              'flex flex-1 items-center justify-center gap-1.5 rounded-md font-medium transition-all duration-150',
+              size === 'sm' ? 'h-7 px-2 text-xs' : 'h-7 px-2.5 text-[13px]',
               active
-                ? 'bg-accent text-accent-fg shadow-[0_4px_14px_-6px_color-mix(in_srgb,var(--accent)_90%,transparent)]'
-                : 'text-muted hover:bg-surface-2 hover:text-ink',
+                ? 'bg-ink/[0.12] text-ink shadow-[var(--shadow-1)]'
+                : 'text-muted hover:text-ink',
             )}
           >
             {option.label}
@@ -277,8 +277,8 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
 
 export function EmptyState({ icon, title, description, action }: { icon?: ReactNode; title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong px-6 py-10 text-center">
-      {icon ? <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-3 text-muted">{icon}</div> : null}
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-line-strong px-6 py-10 text-center">
+      {icon ? <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-surface-3 text-muted">{icon}</div> : null}
       <p className="text-sm font-semibold text-ink">{title}</p>
       {description ? <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted">{description}</p> : null}
       {action ? <div className="mt-4">{action}</div> : null}

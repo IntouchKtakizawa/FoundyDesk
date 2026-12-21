@@ -40,7 +40,8 @@ import { cx } from '../../lib/cx';
 import { useWorkspace } from '../../state/WorkspaceContext';
 import { useRuntime } from '../../state/RuntimeContext';
 import { updatePageElements } from '../../state/mutations';
-import { ElementView } from './ElementView';
+import { ElementView, LazyWidget } from './ElementView';
+import { ButtonView } from './ButtonView';
 
 interface DragPreview {
   /** Cell-space delta from each element's resting position. */
@@ -127,6 +128,12 @@ export function WorkspaceCanvas() {
 
   const gridMinHeight = rows * (metrics.rowHeight + metrics.gap) - metrics.gap;
   const isEmpty = elements.length === 0;
+  // Phones get a reading-order flow instead of a scaled desktop canvas. Editing keeps the grid so drag and resize stay exact.
+  const flowLayout = gridWidth > 0 && gridWidth < 560 && !editMode;
+  const flowElements = useMemo(
+    () => (flowLayout ? [...elements].filter((el) => !(el.kind === 'button' && el.button.advanced.hidden)).sort((a, b) => a.y - b.y || a.x - b.x) : []),
+    [flowLayout, elements],
+  );
 
   /* ---------------- Drag and drop ---------------- */
 
@@ -414,16 +421,16 @@ export function WorkspaceCanvas() {
             {/* Page heading */}
             <div className="mb-3 flex flex-wrap items-end justify-between gap-2 px-1 lg:mb-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">
+                <p className="text-xs font-medium text-muted">
                   {new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())}
                 </p>
-                <h1 className="mt-0.5 text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-white sm:text-[32px]">
-                  {editMode ? 'Rearrange your workspace' : 'Good to see you.'}
+                <h1 className="mt-0.5 text-xl font-semibold leading-tight tracking-[-0.02em] text-ink">
+                  {editMode ? 'Editing layout' : greeting()}
                 </h1>
               </div>
               {editMode ? (
-                <p className="rounded-full border border-white/12 bg-black/30 px-3 py-1 text-[11.5px] font-medium text-white/65 backdrop-blur-md">
-                  Drag to move · pull an orange handle to resize · right-click for options
+                <p className="text-xs text-muted">
+                  Drag to move · drag a corner to resize · right-click for options
                 </p>
               ) : null}
             </div>
@@ -432,11 +439,12 @@ export function WorkspaceCanvas() {
             <div
               ref={gridRef}
               className={cx(
-                'relative w-full flex-1 rounded-[28px] outline-none',
-                editMode && 'ring-1 ring-white/10',
+                'relative w-full flex-1 rounded-xl outline-none',
+                flowLayout && 'pb-16',
+                editMode && 'ring-1 ring-ink/10',
                 editMode && 'bg-black/10',
               )}
-              style={{ minHeight: Math.max(360, gridMinHeight) }}
+              style={{ minHeight: flowLayout ? 0 : Math.max(360, gridMinHeight) }}
               data-testid="workspace-grid"
               onKeyDown={onCanvasKeyDown}
               onClick={(event) => {
@@ -450,16 +458,46 @@ export function WorkspaceCanvas() {
               {editMode && showGridGuides ? (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[28px]"
+                  className="pointer-events-none absolute inset-0 rounded-xl"
                   style={{
                     backgroundImage:
-                      'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
+                      'linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px)',
                     backgroundSize: `${metrics.colWidth + metrics.gap}px ${metrics.rowHeight + metrics.gap}px`,
                   }}
                 />
               ) : null}
 
-              {elements.map((element) => {
+              {flowLayout ? (
+                <div className="grid grid-cols-2 gap-2.5" data-testid="flow-layout">
+                  {flowElements.map((element) =>
+                    element.kind === 'button' ? (
+                      <div key={element.id} className="h-14 min-w-0" data-element-kind="button" data-element-id={element.id}>
+                        <ButtonView
+                          config={element.button}
+                          width={Math.max(120, (gridWidth - 10) / 2)}
+                          height={56}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onRunElement(element);
+                          }}
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        key={element.id}
+                        className="col-span-2 min-w-0"
+                        style={{ height: Math.min(element.h, element.widgetType === 'clock' || element.widgetType === 'date' ? 2 : 5) * (GRID_ROW_HEIGHT + 12) - 12, minHeight: 88 }}
+                        data-element-kind="widget"
+                        data-element-id={element.id}
+                      >
+                        <LazyWidget element={element} editMode={false} />
+                      </div>
+                    ),
+                  )}
+                </div>
+              ) : null}
+
+              {(flowLayout ? [] : elements).map((element) => {
                 const rect = displayedRect(element);
                 const pixel = rectToPixels(rect, metrics);
                 const selected = selectedIds.includes(element.id);
@@ -487,13 +525,13 @@ export function WorkspaceCanvas() {
                     const rect = displayedRect(element);
                     const pixel = rectToPixels(rect, metrics);
                     const handleBase =
-                      'absolute z-30 flex items-center justify-center rounded-full border border-accent bg-[#14141b] text-accent shadow-[0_4px_14px_rgba(0,0,0,0.5)] outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-accent';
+                      'absolute z-30 flex items-center justify-center rounded-full border border-accent bg-card text-accent shadow-[var(--shadow-1)] outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-accent';
                     return (
                       <div
                         key={`selection-${element.id}`}
                         className={cx(
-                          'pointer-events-none absolute z-20 rounded-[24px] border-2',
-                          element.locked ? 'border-dashed border-white/40' : 'border-accent',
+                          'pointer-events-none absolute z-20 rounded-xl border-2',
+                          element.locked ? 'border-dashed border-ink/40' : 'border-accent',
                         )}
                         style={{ left: pixel.left - 3, top: pixel.top - 3, width: pixel.width + 6, height: pixel.height + 6 }}
                       >
@@ -544,12 +582,12 @@ export function WorkspaceCanvas() {
                                 <path d="M5 8 L8 5" />
                               </svg>
                             </button>
-                            <span className="absolute -bottom-[22px] left-0 rounded-md bg-[#14141b]/90 px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums text-accent">
+                            <span className="absolute -bottom-[22px] left-0 rounded-md bg-card px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums text-accent">
                               {rect.w} × {rect.h}
                             </span>
                           </div>
                         ) : (
-                          <span className="absolute -top-2.5 left-3 rounded-full border border-white/20 bg-[#14141b] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.1em] text-white/70">
+                          <span className="absolute -top-2.5 left-3 rounded-full border border-ink/20 bg-card px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-ink/70">
                             Locked
                           </span>
                         )}
@@ -561,31 +599,31 @@ export function WorkspaceCanvas() {
               {/* Empty state */}
               {isEmpty ? (
                 <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-                  <div className="flex max-w-md flex-col items-center rounded-[28px] border border-dashed border-white/20 bg-[rgba(10,10,16,0.42)] px-7 py-9 text-center backdrop-blur-xl">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] text-accent">
+                  <div className="flex max-w-md flex-col items-center rounded-xl border border-dashed border-ink/20 px-7 py-9 text-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
                       <Plus className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <h2 className="mt-4 text-lg font-bold tracking-[-0.02em] text-white">This page is a blank canvas</h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-white/65">
+                    <h2 className="mt-4 text-base font-semibold tracking-[-0.01em] text-ink">This page is a blank canvas</h2>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink/65">
                       Add a custom button, drop in a widget, or start from a ready-made layout.
                     </p>
                     <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                       <button
                         type="button"
                         onClick={() => openPanel('add')}
-                        className="h-10 rounded-xl bg-accent px-4 text-sm font-bold text-accent-fg transition-[filter,transform] hover:brightness-110 active:scale-95"
+                        className="h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg transition-[filter,transform] hover:brightness-110 active:scale-95"
                       >
                         Add your first element
                       </button>
                       <button
                         type="button"
                         onClick={() => addWidget('clock')}
-                        className="h-10 rounded-xl border border-white/15 bg-white/8 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/14"
+                        className="h-10 rounded-lg border border-ink/15 bg-ink/8 px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink/14"
                       >
                         Add a clock
                       </button>
                     </div>
-                    <p className="mt-4 text-[11.5px] text-white/45">Tip: press ⌘K / Ctrl K to search everything, or right-click the canvas.</p>
+                    <p className="mt-4 text-[11.5px] text-ink/45">Tip: press ⌘K / Ctrl K to search everything, or right-click the canvas.</p>
                   </div>
                 </div>
               ) : null}
@@ -611,6 +649,14 @@ function getElementName(element: DeskElement): string {
   return element.kind === 'button' ? element.button.name : WIDGET_CATALOG[element.widgetType].name;
 }
 
+function greeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 5) return 'Working late';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
 /** Small floating page indicator at the bottom of the canvas. */
 function CanvasPager() {
   const { pages, activePage, goToPage } = useWorkspace();
@@ -618,7 +664,7 @@ function CanvasPager() {
   return (
     <nav
       aria-label="Workspace pages"
-      className="pointer-events-auto absolute bottom-4 left-1/2 z-20 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-white/12 bg-[rgba(12,12,18,0.74)] p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+      className="pointer-events-auto absolute bottom-4 left-1/2 lg:hidden z-20 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-line-strong bg-card p-1 shadow-[var(--shadow-2)]"
     >
       {pages.map((page) => {
         const active = page.id === activePage.id;
@@ -632,7 +678,7 @@ function CanvasPager() {
             title={page.name}
             className={cx(
               'relative flex h-7 flex-none items-center gap-1.5 rounded-full px-2 text-[11.5px] font-semibold transition-all duration-200',
-              active ? 'bg-accent px-3 text-accent-fg' : 'text-white/60 hover:bg-white/10 hover:text-white',
+              active ? 'bg-ink/12 px-3 text-ink' : 'text-ink/60 hover:bg-ink/10 hover:text-ink',
             )}
           >
             {active ? <span className="max-w-[110px] truncate">{page.name}</span> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}

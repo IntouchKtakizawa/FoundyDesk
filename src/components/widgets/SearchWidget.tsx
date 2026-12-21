@@ -25,10 +25,10 @@ export function SearchWidget({ config, updateConfig }: WidgetProps<'search'>) {
       onSubmit={submit}
       role="search"
       aria-label="Web search"
-      className="flex h-full w-full items-center gap-1.5 rounded-[22px] border border-white/12 bg-[rgba(14,14,20,0.62)] px-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_40px_-24px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-colors focus-within:border-accent/70"
+      className="flex h-full w-full items-center gap-1.5 fd-card px-2.5 transition-colors focus-within:border-accent/70"
       data-no-drag="true"
     >
-      <Search className="ml-1.5 h-4.5 w-4.5 flex-none text-white/50" aria-hidden="true" />
+      <Search className="ml-1.5 h-4.5 w-4.5 flex-none text-ink/50" aria-hidden="true" />
       <label htmlFor={inputId} className="sr-only">
         {config.placeholder}
       </label>
@@ -40,7 +40,7 @@ export function SearchWidget({ config, updateConfig }: WidgetProps<'search'>) {
         placeholder={config.placeholder}
         autoComplete="off"
         enterKeyHint="search"
-        className="h-full min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/45"
+        className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink/45"
       />
       <label htmlFor={`${inputId}-provider`} className="sr-only">
         Search provider
@@ -50,7 +50,7 @@ export function SearchWidget({ config, updateConfig }: WidgetProps<'search'>) {
         value={config.provider}
         onChange={(event) => updateConfig({ provider: event.target.value as SearchProvider })}
         title="Search provider"
-        className="h-8 max-w-[44%] flex-none rounded-lg border border-white/10 bg-white/8 px-1.5 text-[11px] font-semibold text-white/75 outline-none transition-colors hover:bg-white/14 [&>option]:bg-[#16161d] [&>option]:text-white"
+        className="h-8 max-w-[44%] flex-none rounded-md border border-ink/10 bg-ink/8 px-1.5 text-[11px] font-semibold text-ink/75 outline-none transition-colors hover:bg-ink/14 [&>option]:bg-[#16161d] [&>option]:text-ink"
       >
         {providers.map((provider) => (
           <option key={provider} value={provider}>
@@ -61,7 +61,7 @@ export function SearchWidget({ config, updateConfig }: WidgetProps<'search'>) {
       <button
         type="submit"
         aria-label={`Search with ${SEARCH_PROVIDERS[config.provider].label}`}
-        className="flex h-8 w-8 flex-none items-center justify-center rounded-xl bg-accent text-accent-fg transition-[transform,filter] duration-150 hover:brightness-110 active:scale-95"
+        className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-ink/10 text-ink hover:bg-ink/15 transition-[transform,filter] duration-150 hover:brightness-110 active:scale-95"
       >
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>

@@ -95,7 +95,7 @@ export function ShortcutsPanel() {
         {(['General', 'Edit mode'] as const).map((group) => (
           <div key={group}>
             <p className="section-label mb-1">{group}</p>
-            <ul className="divide-y divide-line rounded-2xl border border-line bg-surface-3/40 px-4 py-1">
+            <ul className="divide-y divide-line rounded-xl border border-line bg-surface-3/40 px-4 py-1">
               {APP_SHORTCUTS.filter((row) => row.group === group).map((row) => (
                 <Row key={row.label} row={row} />
               ))}
@@ -106,12 +106,12 @@ export function ShortcutsPanel() {
         <div>
           <p className="section-label mb-1">Button hotkeys on “{activePage.name}”</p>
           {hotkeyButtons.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-line-strong px-4 py-5 text-center text-[13px] leading-relaxed text-muted">
+            <p className="rounded-xl border border-dashed border-line-strong px-4 py-5 text-center text-[13px] leading-relaxed text-muted">
               No buttons on this page have a hotkey yet. Open a button in the editor, go to <span className="font-semibold text-ink">Advanced</span>, and
               record a shortcut such as <Kbd>Mod</Kbd> + <Kbd>Shift</Kbd> + <Kbd>1</Kbd>.
             </p>
           ) : (
-            <ul className="divide-y divide-line rounded-2xl border border-line bg-surface-3/40 px-4 py-1">
+            <ul className="divide-y divide-line rounded-xl border border-line bg-surface-3/40 px-4 py-1">
               {hotkeyButtons.map((element) =>
                 element.kind === 'button' ? (
                   <li key={element.id} className="flex items-center justify-between gap-4 py-2">

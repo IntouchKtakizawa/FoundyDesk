@@ -13,21 +13,21 @@ export function DateWidget({ config }: WidgetProps<'date'>) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-1 px-3 py-2 text-center" aria-label={full}>
       {config.showWeekday ? (
-        <p className="uppercase tracking-[0.22em] text-white/60" style={{ fontSize: 'clamp(9px, 8cqh, 12px)', fontWeight: 700 }}>
+        <p className="uppercase tracking-[0.07em] text-ink/55" style={{ fontSize: 'clamp(9px, 8cqh, 12px)', fontWeight: 600 }}>
           {weekday}
         </p>
       ) : null}
       <p
-        className="font-semibold leading-none tracking-[-0.05em] text-white"
-        style={{ fontSize: 'clamp(34px, 44cqh, 84px)', fontVariantNumeric: 'tabular-nums', textShadow: '0 10px 30px rgba(0,0,0,0.35)' }}
+        className="font-light leading-none tracking-[-0.05em] text-ink"
+        style={{ fontSize: 'clamp(34px, 44cqh, 84px)', fontVariantNumeric: 'tabular-nums' }}
       >
         {day}
       </p>
-      <p className="font-medium text-white/75" style={{ fontSize: 'clamp(11px, 10cqh, 15px)' }}>
+      <p className="font-medium text-ink/75" style={{ fontSize: 'clamp(11px, 10cqh, 15px)' }}>
         {month}
         {config.showYear ? ` ${year}` : ''}
       </p>
-      <span className="mt-1 h-1 w-8 rounded-full bg-accent" aria-hidden="true" />
+      
     </div>
   );
 }

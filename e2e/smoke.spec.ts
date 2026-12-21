@@ -156,23 +156,17 @@ test('mobile layout loads and opens the command palette from the top bar', async
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 
-  // …but the 12-column canvas is wider than a phone, so every tile must be reachable
-  // by scrolling the canvas horizontally.
-  const reach = await page.evaluate(() => {
-    const scroller = document.querySelector<HTMLElement>('[data-testid="canvas-scroll"]')!;
-    const maxRight = () => {
-      const rects = Array.from(document.querySelectorAll<HTMLElement>('[data-testid="workspace-grid"] [data-element-id]')).map((el) =>
-        el.getBoundingClientRect(),
-      );
-      return Math.max(...rects.map((rect) => rect.right));
-    };
-    const before = maxRight();
-    scroller.scrollLeft = scroller.scrollWidth;
-    const after = maxRight();
-    return { before, after, viewport: window.innerWidth };
-  });
-  expect(reach.before).toBeGreaterThan(reach.viewport);
-  expect(reach.after).toBeLessThanOrEqual(reach.viewport + 1);
+  // On phones the canvas becomes a reading-order flow: every tile fits the viewport width,
+  // so nothing needs sideways scrolling.
+  await expect(page.getByTestId('flow-layout')).toBeVisible();
+  const maxRight = await page.evaluate(() =>
+    Math.max(
+      ...Array.from(document.querySelectorAll<HTMLElement>('[data-testid="workspace-grid"] [data-element-id]')).map(
+        (el) => el.getBoundingClientRect().right,
+      ),
+    ),
+  );
+  expect(maxRight).toBeLessThanOrEqual(390 + 1);
 
   await expect(page.getByTestId('workspace-grid').locator('[data-element-id]').first()).toBeVisible();
   expect(errors, `Console errors: ${errors.join('\n')}`).toEqual([]);

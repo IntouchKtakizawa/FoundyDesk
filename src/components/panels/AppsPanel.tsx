@@ -93,24 +93,24 @@ function AppsSheet() {
           const dirty = draftUrl !== (settings.appUrls[app.id] ?? '');
           const error = errors[app.id];
           return (
-            <section key={app.id} className="rounded-2xl border border-line bg-surface-3/40 p-3.5" data-testid={`app-card-${app.id}`}>
+            <section key={app.id} className="rounded-xl border border-line bg-surface-3/40 p-3.5" data-testid={`app-card-${app.id}`}>
               <div className="flex items-start gap-3">
                 <span
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-xl text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
                   style={{ background: `linear-gradient(140deg, ${app.from}, ${app.to})` }}
                 >
                   <IconGlyph icon={{ type: 'lucide', name: app.icon }} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <h3 className="text-sm font-bold text-ink">{app.name}</h3>
+                    <h3 className="text-sm font-semibold text-ink">{app.name}</h3>
                     {savedUrl ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--success)_16%,transparent)] px-2 py-0.5 text-[10.5px] font-bold text-[var(--success)]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--success)_16%,transparent)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--success)]">
                         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                         Configured
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-surface-3 px-2 py-0.5 text-[10.5px] font-bold text-muted">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-surface-3 px-2 py-0.5 text-[10.5px] font-semibold text-muted">
                         <TriangleAlert className="h-3 w-3" aria-hidden="true" />
                         Needs URL
                       </span>

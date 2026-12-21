@@ -102,11 +102,11 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
         aria-label="Choose an icon"
         tabIndex={-1}
         data-testid="icon-picker"
-        className="glass-strong relative flex h-[86dvh] w-full max-w-[760px] animate-scale-in flex-col overflow-hidden rounded-t-[28px] outline-none sm:h-[620px] sm:rounded-[28px] sm:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.75)]"
+        className="glass-strong relative flex h-[86dvh] w-full max-w-[760px] animate-scale-in flex-col overflow-hidden rounded-t-xl outline-none sm:h-[620px] sm:rounded-xl sm:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.75)]"
       >
         <header className="flex flex-none items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
-            <h2 className="text-base font-bold tracking-[-0.01em] text-ink">Choose an icon</h2>
+            <h2 className="text-base font-semibold tracking-[-0.01em] text-ink">Choose an icon</h2>
             <p className="text-xs text-muted">Search Lucide icons, pick an emoji, fetch a favicon, or upload your own.</p>
           </div>
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close icon picker">
@@ -151,8 +151,8 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
                     onClick={() => setCategory(item)}
                     aria-pressed={category === item}
                     className={cx(
-                      'h-8 flex-none rounded-lg px-2.5 text-xs font-semibold transition-colors',
-                      category === item ? 'bg-accent text-accent-fg' : 'bg-surface-3 text-muted hover:text-ink',
+                      'h-8 flex-none rounded-md px-2.5 text-xs font-semibold transition-colors',
+                      category === item ? 'bg-ink/15 text-ink' : 'bg-ink/[0.06] text-muted hover:text-ink',
                     )}
                   >
                     {item}
@@ -176,7 +176,7 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
                         aria-pressed={active}
                         title={humanizeIconName(entry.name)}
                         className={cx(
-                          'group flex flex-col items-center gap-1.5 rounded-2xl border px-1.5 py-3 transition-all duration-150',
+                          'group flex flex-col items-center gap-1.5 rounded-xl border px-1.5 py-3 transition-all duration-150',
                           active
                             ? 'border-accent bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-accent'
                             : 'border-transparent bg-surface-3/60 text-ink hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface-3',
@@ -211,7 +211,7 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
                         aria-label={`Use emoji ${emoji}`}
                         aria-pressed={active}
                         className={cx(
-                          'flex h-11 items-center justify-center rounded-xl border text-[22px] transition-all duration-150 hover:-translate-y-0.5',
+                          'flex h-11 items-center justify-center rounded-lg border text-[22px] transition-all duration-150 hover:-translate-y-0.5',
                           active ? 'border-accent bg-[color-mix(in_srgb,var(--accent)_16%,transparent)]' : 'border-transparent bg-surface-3/60 hover:border-line-strong hover:bg-surface-3',
                         )}
                       >
@@ -227,9 +227,9 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
 
         {tab === 'website' ? (
           <div className="scroll-slim min-h-0 flex-1 overflow-y-auto px-5 py-5">
-            <div className="rounded-2xl border border-line bg-surface-3/50 p-4">
+            <div className="rounded-xl border border-line bg-surface-3/50 p-4">
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-line bg-surface-2 text-ink">
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-line bg-surface-2 text-ink">
                   {faviconHost.trim() ? (
                     <IconGlyph
                       icon={{ type: 'favicon', hostname: (faviconHost || 'example.com').replace(/^https?:\/\//, '').split('/')[0].toLowerCase(), fallback: faviconFallback }}
@@ -292,17 +292,17 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
 
         {tab === 'upload' ? (
           <div className="scroll-slim min-h-0 flex-1 overflow-y-auto px-5 py-5">
-            <div className="rounded-2xl border border-dashed border-line-strong bg-surface-3/40 p-6 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-3 text-accent">
+            <div className="rounded-xl border border-dashed border-line-strong bg-surface-3/40 p-6 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-surface-3 text-accent">
                 <ImagePlus className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="mt-3 text-sm font-bold text-ink">Upload your own icon</h3>
+              <h3 className="mt-3 text-sm font-semibold text-ink">Upload your own icon</h3>
               <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted">
                 PNG, JPG, WebP, or GIF up to 1.5 MB. Images are stored only in this browser’s local IndexedDB and never uploaded anywhere.
               </p>
               <label
                 className={cx(
-                  'mt-4 inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-accent px-4 text-sm font-bold text-accent-fg transition-[filter,transform] hover:brightness-110 active:scale-95',
+                  'mt-4 inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg transition-[filter,transform] hover:brightness-110 active:scale-95',
                   uploading && 'pointer-events-none opacity-60',
                 )}
               >
@@ -321,7 +321,7 @@ export function IconPicker({ open, value, onChange, onClose }: IconPickerProps) 
 
         <footer className="flex flex-none items-center justify-between gap-3 border-t border-line px-5 py-3">
           <span className="flex min-w-0 items-center gap-2 text-xs text-muted">
-            <span className="flex h-6 w-6 flex-none items-center justify-center rounded-lg bg-surface-3 text-ink">
+            <span className="flex h-6 w-6 flex-none items-center justify-center rounded-md bg-surface-3 text-ink">
               <IconGlyph icon={value} className="h-3.5 w-3.5" emojiClassName="text-[13px]" />
             </span>
             <span className="truncate">

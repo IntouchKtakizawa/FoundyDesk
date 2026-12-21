@@ -1,7 +1,7 @@
 import type { CSSProperties, KeyboardEvent, MouseEvent } from 'react';
 import type { ButtonConfig } from '../../types/workspace';
 import { FONT_STACKS } from '../../lib/constants';
-import { contrastText, gradientForColor, normalizeHex, rgba } from '../../lib/color';
+import { contrastText, gradientForColor, normalizeHex } from '../../lib/color';
 import { useAssets } from '../../state/AssetContext';
 import { cx } from '../../lib/cx';
 import { IconGlyph } from '../IconGlyph';
@@ -18,6 +18,11 @@ interface ButtonViewProps {
   title?: string;
 }
 
+/** Seeded white text means "use the theme ink" on tile surfaces so both themes stay legible. */
+function isDefaultWhite(hex: string): boolean {
+  return hex.trim().toLowerCase() === '#ffffff' || hex.trim().toLowerCase() === '#fff';
+}
+
 function resolveRadius(shape: ButtonConfig['appearance']['shape'], radius: number): number | string {
   if (shape === 'pill' || shape === 'circle') return 999;
   if (shape === 'square') return Math.min(6, radius);
@@ -27,7 +32,7 @@ function resolveRadius(shape: ButtonConfig['appearance']['shape'], radius: numbe
 export function buttonSurfaceStyle(config: ButtonConfig, imageUrl?: string): { style: CSSProperties; light: boolean } {
   const { appearance } = config;
   const bg = appearance.background;
-  const base: CSSProperties = { color: appearance.textColor };
+  const base: CSSProperties = { color: bg.type === 'glass' && isDefaultWhite(appearance.textColor) ? 'var(--ink)' : appearance.textColor };
 
   if (bg.type === 'solid') {
     return { style: { ...base, backgroundColor: bg.color }, light: contrastText(bg.color) === '#0B0B0F' };
@@ -38,14 +43,10 @@ export function buttonSurfaceStyle(config: ButtonConfig, imageUrl?: string): { s
     return { style: { ...base, backgroundImage: `linear-gradient(${bg.angle}deg, ${from}, ${to})` }, light: contrastText(from) === '#0B0B0F' };
   }
   if (bg.type === 'glass') {
+    // "Tile" style: a flat, theme-aware surface with a faint brand tint.
     const tint = normalizeHex(bg.tint);
     return {
-      style: {
-        ...base,
-        backgroundImage: `linear-gradient(150deg, ${rgba(tint, 0.42)} 0%, ${rgba(tint, 0.14)} 58%, rgba(20, 20, 28, 0.5) 100%)`,
-        WebkitBackdropFilter: 'blur(18px) saturate(150%)',
-        backdropFilter: 'blur(18px) saturate(150%)',
-      },
+      style: { backgroundColor: `color-mix(in srgb, var(--card) 95%, ${tint} 5%)` },
       light: false,
     };
   }
@@ -77,6 +78,8 @@ export function ButtonView({ config, width, height, interactive = true, onClick,
   const imageUrl = appearance.background.type === 'image' ? urls[appearance.background.assetId] : undefined;
   const { style, light } = buttonSurfaceStyle(config, imageUrl);
   const radius = resolveRadius(appearance.shape, appearance.radius);
+  const glass = appearance.background.type === 'glass';
+  const tint = glass ? normalizeHex((appearance.background as { tint: string }).tint) : '#FFFFFF';
 
   // Scale icon and type with the tile so buttons look right at every size.
   const row = appearance.layout === 'row';
@@ -95,10 +98,10 @@ export function ButtonView({ config, width, height, interactive = true, onClick,
     ...style,
     borderRadius: radius,
     fontFamily: FONT_STACKS[appearance.font] ?? FONT_STACKS.Manrope,
-    border: appearance.border ? `1px solid ${light ? 'rgba(20,15,8,0.12)' : 'rgba(255,255,255,0.16)'}` : '1px solid transparent',
-    boxShadow: appearance.shadow
-      ? `0 20px 38px -20px rgba(0,0,0,${light ? 0.45 : 0.72}), inset 0 1px 0 ${light ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.14)'}`
-      : `inset 0 1px 0 ${light ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.08)'}`,
+    border: appearance.border
+      ? `1px solid ${config.appearance.background.type === 'glass' ? 'var(--line-strong)' : light ? 'rgba(20,15,8,0.12)' : 'rgba(255,255,255,0.12)'}`
+      : '1px solid transparent',
+    boxShadow: appearance.shadow ? 'var(--shadow-1)' : 'none',
   };
 
   const gap = row ? Math.max(6, Math.min(height * 0.14, 14)) : Math.max(3, Math.min(height * 0.045, 10));
@@ -106,29 +109,23 @@ export function ButtonView({ config, width, height, interactive = true, onClick,
 
   const inner = (
     <>
-      {/* Soft sheen across the top gives tiles a glassy, premium finish. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          borderRadius: radius,
-          background: light
-            ? 'linear-gradient(180deg, rgba(255,255,255,0.35), transparent 42%)'
-            : 'linear-gradient(180deg, rgba(255,255,255,0.12), transparent 46%)',
-        }}
-      />
       <span
         className="relative flex flex-none items-center justify-center"
-        style={{ width: iconBox, height: iconBox, color: appearance.iconColor }}
+        style={{
+          width: iconBox,
+          height: iconBox,
+          color: glass && isDefaultWhite(appearance.iconColor) ? tint : appearance.iconColor,
+          ...(glass ? { borderRadius: Math.max(6, radius === 999 ? 999 : Math.min(radius as number, iconBox * 0.28)), backgroundColor: `color-mix(in srgb, ${tint} 14%, transparent)`, padding: iconBox * 0.2 } : null),
+        }}
       >
-        <IconGlyph icon={config.icon} className="h-full w-full" emojiClassName="text-[1em]" strokeWidth={1.8} />
+        <IconGlyph icon={config.icon} className="h-full w-full" emojiClassName="text-[1em]" strokeWidth={1.75} />
       </span>
       {appearance.showLabel || showDescription ? (
         <span className={cx('relative flex min-w-0 flex-col', row ? 'items-start text-left' : 'items-center text-center')} style={{ gap: 1 }}>
           {appearance.showLabel ? (
             <span
-              className="max-w-full truncate font-semibold leading-tight tracking-[-0.01em]"
-              style={{ fontSize: nameSize, color: appearance.textColor, textShadow: light ? 'none' : '0 1px 10px rgba(0,0,0,0.25)' }}
+              className="max-w-full truncate font-medium leading-tight tracking-[-0.005em]"
+              style={{ fontSize: nameSize, color: 'inherit' }}
             >
               {config.name}
             </span>
@@ -136,7 +133,7 @@ export function ButtonView({ config, width, height, interactive = true, onClick,
           {showDescription ? (
             <span
               className="line-clamp-2 max-w-full leading-snug opacity-80"
-              style={{ fontSize: descSize, color: appearance.textColor }}
+              style={{ fontSize: descSize, color: 'inherit' }}
             >
               {config.description}
             </span>
@@ -156,7 +153,7 @@ export function ButtonView({ config, width, height, interactive = true, onClick,
 
   const classes = cx(
     'group/button relative flex h-full w-full select-none overflow-hidden text-left outline-none',
-    interactive && 'transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[0.97]',
+    interactive && 'transition-[filter,transform,background-color] duration-150 hover:brightness-110 active:scale-[0.98]',
     className,
   );
 

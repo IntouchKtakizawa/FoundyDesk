@@ -77,18 +77,18 @@ function ColorRow({ label, value, onChange }: { label: string; value: string; on
             onClick={() => onChange(color)}
             style={{ backgroundColor: color }}
             className={cx(
-              'h-6.5 w-6.5 rounded-lg border transition-transform duration-150 hover:scale-110',
-              safe.toUpperCase() === color.toUpperCase() ? 'border-white ring-2 ring-accent' : 'border-white/15',
-              color === '#FFFFFF' && 'border-white/40',
+              'h-6.5 w-6.5 rounded-md border transition-transform duration-150 hover:scale-110',
+              safe.toUpperCase() === color.toUpperCase() ? 'border-white ring-2 ring-accent' : 'border-ink/15',
+              color === '#FFFFFF' && 'border-ink/40',
             )}
           >
             {safe.toUpperCase() === color.toUpperCase() ? (
-              <Check className={cx('mx-auto h-3.5 w-3.5', color === '#FFFFFF' || color === '#EAB308' || color === '#84CC16' ? 'text-black' : 'text-white')} strokeWidth={3} aria-hidden="true" />
+              <Check className={cx('mx-auto h-3.5 w-3.5', color === '#FFFFFF' || color === '#EAB308' || color === '#84CC16' ? 'text-black' : 'text-ink')} strokeWidth={3} aria-hidden="true" />
             ) : null}
           </button>
         ))}
-        <label className="ml-0.5 inline-flex items-center gap-2 rounded-xl border border-line bg-surface-3/60 py-1 pl-1.5 pr-2.5 text-xs font-medium text-muted">
-          <input type="color" className="swatch !h-6.5 !w-6.5 !rounded-lg" value={safe} onChange={(event) => onChange(event.target.value.toUpperCase())} aria-label={`${label} custom colour`} />
+        <label className="ml-0.5 inline-flex items-center gap-2 rounded-lg border border-line bg-surface-3/60 py-1 pl-1.5 pr-2.5 text-xs font-medium text-muted">
+          <input type="color" className="swatch !h-6.5 !w-6.5 !rounded-md" value={safe} onChange={(event) => onChange(event.target.value.toUpperCase())} aria-label={`${label} custom colour`} />
           <span className="font-mono text-[11px] text-ink">{safe.toUpperCase()}</span>
         </label>
       </div>
@@ -281,7 +281,7 @@ export function ButtonEditor() {
         {/* Live preview */}
         <div className="mb-5">
           <div
-            className="dev-noise relative flex min-h-[188px] items-center justify-center overflow-hidden rounded-[22px] border border-line bg-[#0d0d13] px-4 py-6"
+            className="dev-noise relative flex min-h-[188px] items-center justify-center overflow-hidden rounded-xl border border-line bg-[#0d0d13] px-4 py-6"
             data-testid="button-preview"
           >
             <div
@@ -292,7 +292,7 @@ export function ButtonEditor() {
             <div className="relative" style={{ width: previewBox.width, height: previewBox.height }}>
               <ButtonView config={{ ...draft, advanced: { ...draft.advanced, shortcut: '' } }} width={previewBox.width} height={previewBox.height} interactive={false} />
             </div>
-            <span className="absolute left-3 top-3 rounded-full border border-line bg-black/35 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">
+            <span className="absolute left-3 top-3 rounded-full border border-line bg-black/35 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-ink/55">
               Live preview
             </span>
           </div>
@@ -300,7 +300,7 @@ export function ButtonEditor() {
         </div>
 
         {/* Section tabs */}
-        <div role="tablist" aria-label="Button editor sections" className="mb-4 grid grid-cols-4 gap-1 rounded-2xl border border-line bg-surface-3/50 p-1">
+        <div role="tablist" aria-label="Button editor sections" className="mb-4 grid grid-cols-4 gap-1 rounded-lg border border-line bg-ink/[0.04] p-0.5">
           {SECTIONS.map((item) => (
             <button
               key={item.id}
@@ -311,8 +311,8 @@ export function ButtonEditor() {
               aria-controls={`editor-panel-${item.id}`}
               onClick={() => setSection(item.id)}
               className={cx(
-                'flex h-8.5 items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-semibold transition-colors duration-150',
-                section === item.id ? 'bg-accent text-accent-fg' : 'text-muted hover:bg-surface-2 hover:text-ink',
+                'flex h-8 items-center justify-center gap-1.5 rounded-md text-[12.5px] font-medium transition-colors duration-150',
+                section === item.id ? 'bg-ink/[0.12] text-ink shadow-[var(--shadow-1)]' : 'text-muted hover:text-ink',
               )}
             >
               <span aria-hidden="true">{item.icon}</span>
@@ -325,7 +325,7 @@ export function ButtonEditor() {
           {/* ------------------------------ GENERAL ------------------------------ */}
           {section === 'general' ? (
             <>
-              <Field label="Name" htmlFor="button-name" hint="Shown on the button. Keep it short so it reads well at any size.">
+              <Field label="Name" htmlFor="button-name">
                 <Input
                   ref={nameInputRef}
                   id="button-name"
@@ -336,7 +336,7 @@ export function ButtonEditor() {
                   autoComplete="off"
                 />
               </Field>
-              <Field label="Description" htmlFor="button-description" hint="Optional. Appears beneath the name on wide buttons and in screen-reader labels.">
+              <Field label="Description" htmlFor="button-description" hint="Optional. Shown on wide buttons and read by screen readers.">
                 <Textarea
                   id="button-description"
                   value={draft.description}
@@ -346,16 +346,24 @@ export function ButtonEditor() {
                   placeholder="Open my Instagram feed"
                 />
               </Field>
+              <details className="group/more rounded-lg border border-line px-3 py-2 [&_summary::-webkit-details-marker]:hidden" open={Boolean(draft.tooltip)}>
+                <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-medium text-ink-2 hover:text-ink">
+                  More options
+                  <span className="text-muted transition-transform group-open/more:rotate-90" aria-hidden="true">›</span>
+                </summary>
+                <div className="mt-3">
               <Field label="Tooltip" htmlFor="button-tooltip" hint="Optional hover text. Defaults to the description or name.">
-                <Input
-                  id="button-tooltip"
-                  value={draft.tooltip}
-                  maxLength={160}
-                  onChange={(event) => patch({ tooltip: event.target.value })}
-                  placeholder="Open Instagram in a new tab"
-                  autoComplete="off"
-                />
-              </Field>
+                    <Input
+                      id="button-tooltip"
+                      value={draft.tooltip}
+                      maxLength={160}
+                      onChange={(event) => patch({ tooltip: event.target.value })}
+                      placeholder="Open Instagram in a new tab"
+                      autoComplete="off"
+                    />
+                  </Field>
+                </div>
+              </details>
             </>
           ) : null}
 
@@ -365,9 +373,9 @@ export function ButtonEditor() {
               {/* Icon */}
               <div>
                 <p className="field-label">Icon</p>
-                <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface-3/45 p-3">
+                <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-3/45 p-3">
                   <span
-                    className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-line bg-[#111118]"
+                    className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-line bg-[#111118]"
                     style={{ color: draft.appearance.iconColor }}
                   >
                     <IconGlyph icon={draft.icon} className="h-6 w-6" emojiClassName="text-[26px]" />
@@ -440,7 +448,7 @@ export function ButtonEditor() {
               </div>
 
               {/* Background */}
-              <div className="rounded-2xl border border-line bg-surface-3/40 p-3.5">
+              <div className="rounded-xl border border-line bg-surface-3/40 p-3.5">
                 <p className="field-label">Background</p>
                 <Segmented
                   ariaLabel="Background type"
@@ -475,7 +483,7 @@ export function ButtonEditor() {
                                 const angle = draft.appearance.background.type === 'gradient' ? draft.appearance.background.angle : 135;
                                 setBackground({ type: 'gradient', from: g.from, to: g.to, angle });
                               }}
-                              className={cx('h-8 w-12 rounded-xl border transition-transform hover:scale-105', active ? 'border-white ring-2 ring-accent' : 'border-white/15')}
+                              className={cx('h-8 w-12 rounded-lg border transition-transform hover:scale-105', active ? 'border-white ring-2 ring-accent' : 'border-ink/15')}
                               style={{ backgroundImage: `linear-gradient(135deg, ${g.from}, ${g.to})` }}
                             />
                           );
@@ -496,7 +504,7 @@ export function ButtonEditor() {
                   {draft.appearance.background.type === 'image' ? (
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-12 w-16 flex-none items-center justify-center overflow-hidden rounded-xl border border-line bg-[#111118]">
+                        <span className="flex h-12 w-16 flex-none items-center justify-center overflow-hidden rounded-lg border border-line bg-[#111118]">
                           {draft.appearance.background.assetId && urls[draft.appearance.background.assetId] ? (
                             <img src={urls[draft.appearance.background.assetId]} alt="" className="h-full w-full object-cover" />
                           ) : (
@@ -506,7 +514,7 @@ export function ButtonEditor() {
                         <div className="min-w-0 flex-1 text-xs leading-relaxed text-muted">
                           {draft.appearance.background.assetId ? 'Image stored locally in this browser.' : 'Upload a PNG, JPG, WebP, or GIF (up to 8 MB).'}
                         </div>
-                        <label className={cx('inline-flex h-8 flex-none cursor-pointer items-center gap-1.5 rounded-lg bg-accent px-3 text-xs font-bold text-accent-fg transition-[filter] hover:brightness-110', bgUploading && 'pointer-events-none opacity-60')}>
+                        <label className={cx('inline-flex h-8 flex-none cursor-pointer items-center gap-1.5 rounded-md bg-accent px-3 text-xs font-semibold text-accent-fg transition-[filter] hover:brightness-110', bgUploading && 'pointer-events-none opacity-60')}>
                           <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                           {bgUploading ? 'Saving…' : draft.appearance.background.assetId ? 'Replace' : 'Upload'}
                           <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="sr-only" onChange={(event) => void onBackgroundUpload(event)} aria-label="Upload button background image" />
@@ -538,7 +546,7 @@ export function ButtonEditor() {
                 <ColorRow label="Text colour" value={draft.appearance.textColor} onChange={(textColor) => patchAppearance({ textColor })} />
               </div>
 
-              <div className="grid gap-3 rounded-2xl border border-line bg-surface-3/40 p-3.5 sm:grid-cols-3">
+              <div className="grid gap-3 rounded-xl border border-line bg-surface-3/40 p-3.5 sm:grid-cols-3">
                 <Switch label="Show label" checked={draft.appearance.showLabel} onChange={(showLabel) => patchAppearance({ showLabel })} />
                 <Switch label="Border" checked={draft.appearance.border} onChange={(border) => patchAppearance({ border })} />
                 <Switch label="Shadow" checked={draft.appearance.shadow} onChange={(shadow) => patchAppearance({ shadow })} />
@@ -563,15 +571,15 @@ export function ButtonEditor() {
                         aria-checked={active}
                         onClick={() => changeActionType(type)}
                         className={cx(
-                          'flex items-start gap-2.5 rounded-2xl border p-3 text-left transition-all duration-150',
+                          'flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all duration-150',
                           active ? 'border-accent bg-[color-mix(in_srgb,var(--accent)_13%,transparent)]' : 'border-line bg-surface-3/40 hover:border-line-strong hover:bg-surface-3/70',
                         )}
                       >
-                        <span className={cx('mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-lg', active ? 'bg-accent text-accent-fg' : 'bg-surface-3 text-muted')}>
+                        <span className={cx('mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-md', active ? 'bg-ink/15 text-ink' : 'bg-ink/[0.06] text-muted')}>
                           {type === 'open-url' ? <Globe className="h-3.5 w-3.5" aria-hidden="true" /> : type === 'open-page' ? <Layers className="h-3.5 w-3.5" aria-hidden="true" /> : type === 'launch-app' ? <Rocket className="h-3.5 w-3.5" aria-hidden="true" /> : type === 'copy-text' ? <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" /> : type === 'start-timer' ? <Timer className="h-3.5 w-3.5" aria-hidden="true" /> : <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />}
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-[13px] font-bold text-ink">{definition.label}</span>
+                          <span className="block text-[13px] font-semibold text-ink">{definition.label}</span>
                           <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{definition.description}</span>
                         </span>
                       </button>
@@ -580,7 +588,7 @@ export function ButtonEditor() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-line bg-surface-3/40 p-4">
+              <div className="rounded-xl border border-line bg-surface-3/40 p-4">
                 {draft.action.type === 'open-url' ? (
                   <div className="space-y-4">
                     <Field
@@ -656,7 +664,7 @@ export function ButtonEditor() {
                       const app = getApp(draft.action.type === 'launch-app' ? draft.action.appId : '');
                       const configured = draft.action.type === 'launch-app' ? resolveAppUrl(draft.action.appId, doc.settings.appUrls) : null;
                       return (
-                        <div className={cx('flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed', configured ? 'border-line bg-surface-2 text-muted' : 'border-[color-mix(in_srgb,var(--warning_rgb,245_158_11)_45%,transparent)] bg-[rgba(245,158,11,0.1)] text-ink')}>
+                        <div className={cx('flex items-start gap-2.5 rounded-lg border p-3 text-xs leading-relaxed', configured ? 'border-line bg-surface-2 text-muted' : 'border-[color-mix(in_srgb,var(--warning_rgb,245_158_11)_45%,transparent)] bg-[rgba(245,158,11,0.1)] text-ink')}>
                           {configured ? <Check className="mt-0.5 h-3.5 w-3.5 flex-none text-[var(--success)]" aria-hidden="true" /> : <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-none text-[#F59E0B]" aria-hidden="true" />}
                           <div className="min-w-0 flex-1">
                             <p>{configured ? <>Opens <span className="font-mono break-all text-ink">{configured}</span> in a new tab.</> : <>{app?.name ?? 'This app'} has no destination URL yet. Add one so the button can launch it.</>}</p>
@@ -664,7 +672,7 @@ export function ButtonEditor() {
                               <button
                                 type="button"
                                 onClick={() => openPanel('apps')}
-                                className="mt-1.5 font-bold text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+                                className="mt-1.5 font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
                               >
                                 Configure app URLs
                               </button>
@@ -803,7 +811,7 @@ export function ButtonEditor() {
                 <p className="text-xs font-medium text-danger">Shortcuts need a modifier (Ctrl, Cmd, or Alt).</p>
               ) : null}
 
-              <div className="space-y-4 rounded-2xl border border-line bg-surface-3/40 p-3.5">
+              <div className="space-y-4 rounded-xl border border-line bg-surface-3/40 p-3.5">
                 <Switch
                   label="Hide from workspace"
                   description="Keeps the button in this page’s data and exports, but hides it from the canvas and command palette."
@@ -831,7 +839,7 @@ export function ButtonEditor() {
                 ) : null}
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-surface-3/30 p-3.5 text-xs leading-relaxed text-muted">
+              <div className="flex items-start gap-2.5 rounded-xl border border-line bg-surface-3/30 p-3.5 text-xs leading-relaxed text-muted">
                 <AlertTriangle className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />
                 <p>
                   FoundyDesk buttons only run built-in, typed actions. Custom scripts, <span className="font-mono">javascript:</span> URLs, and remote code are never executed.

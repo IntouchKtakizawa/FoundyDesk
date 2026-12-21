@@ -17,22 +17,11 @@ function AnalogClock({ now }: { now: Date }) {
   return (
     <svg
       viewBox="0 0 200 200"
-      className="h-full w-full max-h-full drop-shadow-[0_10px_24px_rgba(0,0,0,0.35)]"
+      className="h-full w-full max-h-full"
       role="img"
       aria-label={`Analogue clock showing ${pad(now.getHours())}:${pad(now.getMinutes())}`}
     >
-      <defs>
-        <radialGradient id="clock-face" cx="35%" cy="25%" r="90%">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
-          <stop offset="55%" stopColor="rgba(20,20,28,0.55)" />
-          <stop offset="100%" stopColor="rgba(8,8,12,0.72)" />
-        </radialGradient>
-        <linearGradient id="clock-rim" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.38)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0.06)" />
-        </linearGradient>
-      </defs>
-      <circle cx="100" cy="100" r="94" fill="url(#clock-face)" stroke="url(#clock-rim)" strokeWidth="2.5" />
+      <circle cx="100" cy="100" r="95" fill="none" stroke="var(--line-strong)" strokeWidth="1.5" />
       {ticks.map((tick) => {
         const major = tick % 3 === 0;
         return (
@@ -81,7 +70,7 @@ function AnalogClock({ now }: { now: Date }) {
         transform={`rotate(${secondAngle} 100 100)`}
       />
       <circle cx="100" cy="100" r="6" fill="var(--accent)" />
-      <circle cx="100" cy="100" r="2.4" fill="#fff" />
+      <circle cx="100" cy="100" r="2.4" fill="var(--card)" />
     </svg>
   );
 }
@@ -102,21 +91,21 @@ export function ClockWidget({ config }: WidgetProps<'clock'>) {
 
   const digital = (
     <div className="flex flex-col items-center justify-center leading-none" role="timer" aria-label={ariaLabel}>
-      <div className="flex items-baseline justify-center gap-[0.06em] font-mono font-semibold tracking-[-0.04em] text-white" style={{ fontSize: 'clamp(20px, min(24cqw, 46cqh), 110px)' }}>
+      <div className="flex items-baseline justify-center gap-[0.06em] font-sans font-light tracking-[-0.045em] text-ink" style={{ fontSize: 'clamp(20px, min(24cqw, 46cqh), 110px)' }}>
         <span className="tabular-nums">{timeText}</span>
         {showSeconds ? (
-          <span className="tabular-nums font-medium" style={{ fontSize: '0.42em', color: 'var(--accent)', letterSpacing: '-0.02em' }}>
+          <span className="tabular-nums font-medium" style={{ fontSize: '0.42em', color: 'var(--muted)', letterSpacing: '-0.02em' }}>
             {secondsText}
           </span>
         ) : null}
         {format === '12h' ? (
-          <span className="font-sans font-bold uppercase tracking-[0.14em] text-white/60" style={{ fontSize: '0.21em' }}>
+          <span className="font-sans font-medium uppercase tracking-[0.1em] text-ink/50" style={{ fontSize: '0.21em' }}>
             {suffix}
           </span>
         ) : null}
       </div>
       {showDate ? (
-        <p className="mt-[0.5em] text-center font-medium text-white/65" style={{ fontSize: 'clamp(10px, 3.2cqw, 15px)' }}>
+        <p className="mt-[0.5em] text-center font-medium text-ink/65" style={{ fontSize: 'clamp(10px, 3.2cqw, 15px)' }}>
           {dateText}
         </p>
       ) : null}
@@ -127,7 +116,7 @@ export function ClockWidget({ config }: WidgetProps<'clock'>) {
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-3 py-2">
       {style === 'analog' || style === 'both' ? (
         <div
-          className="flex min-h-0 w-full flex-1 items-center justify-center text-white"
+          className="flex min-h-0 w-full flex-1 items-center justify-center text-ink"
           style={style === 'analog' ? { maxHeight: '100%' } : { maxHeight: '62%' }}
         >
           <div className={style === 'analog' ? 'aspect-square h-full max-h-full max-w-full' : 'aspect-square min-h-0 max-w-full'} style={{ flex: '1 1 0' }}>
@@ -138,12 +127,12 @@ export function ClockWidget({ config }: WidgetProps<'clock'>) {
       {style === 'digital' ? digital : null}
       {style === 'both' ? (
         <div className="flex w-full flex-none flex-col items-center gap-0.5">
-          <span className="font-mono font-semibold tracking-[-0.03em] text-white" style={{ fontSize: 'clamp(12px, 6.5cqh, 22px)' }}>
+          <span className="font-sans font-medium tracking-[-0.02em] text-ink" style={{ fontSize: 'clamp(12px, 6.5cqh, 22px)' }}>
             {timeText}
-            {showSeconds ? <span className="text-accent">:{secondsText}</span> : null}
+            {showSeconds ? <span className="text-muted">:{secondsText}</span> : null}
           </span>
           {showDate ? (
-            <span className="font-medium text-white/60" style={{ fontSize: 'clamp(9px, 4cqh, 12px)' }}>
+            <span className="font-medium text-ink/60" style={{ fontSize: 'clamp(9px, 4cqh, 12px)' }}>
               {dateText}
             </span>
           ) : null}

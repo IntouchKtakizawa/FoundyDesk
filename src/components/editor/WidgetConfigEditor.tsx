@@ -180,7 +180,7 @@ export function WidgetConfigEditor() {
           {error ? (
             <p
               role="alert"
-              className="rounded-xl border border-[color-mix(in_srgb,var(--danger)_40%,transparent)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] px-3.5 py-2.5 text-xs font-medium text-danger"
+              className="rounded-lg border border-[color-mix(in_srgb,var(--danger)_40%,transparent)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] px-3.5 py-2.5 text-xs font-medium text-danger"
             >
               {error}
             </p>
@@ -208,7 +208,7 @@ export function WidgetConfigEditor() {
                       aria-checked={active}
                       onClick={() => patch({ tone: tone.value })}
                       className={cx(
-                        'flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-all',
+                        'flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-semibold transition-all',
                         active ? 'border-accent bg-surface-3 text-ink' : 'border-line text-muted hover:border-line-strong hover:text-ink',
                       )}
                     >
@@ -252,7 +252,7 @@ export function WidgetConfigEditor() {
                         ]}
                       />
                     </div>
-                    <div className="space-y-4 rounded-2xl border border-line bg-surface-3/40 p-3.5">
+                    <div className="space-y-4 rounded-xl border border-line bg-surface-3/40 p-3.5">
                       <Switch label="Show seconds" checked={c.showSeconds} onChange={(showSeconds) => patch({ showSeconds })} />
                       <div className="h-px bg-line" />
                       <Switch label="Show the date" checked={c.showDate} onChange={(showDate) => patch({ showDate })} />
@@ -266,7 +266,7 @@ export function WidgetConfigEditor() {
             ? (() => {
                 const c = draft as WidgetConfigMap['date'];
                 return (
-                  <div className="space-y-4 rounded-2xl border border-line bg-surface-3/40 p-3.5">
+                  <div className="space-y-4 rounded-xl border border-line bg-surface-3/40 p-3.5">
                     <Switch label="Show weekday" checked={c.showWeekday} onChange={(showWeekday) => patch({ showWeekday })} />
                     <div className="h-px bg-line" />
                     <Switch label="Show year" checked={c.showYear} onChange={(showYear) => patch({ showYear })} />
@@ -301,7 +301,7 @@ export function WidgetConfigEditor() {
                         onChange={(event) => patch({ placeholder: event.target.value })}
                       />
                     </Field>
-                    <div className="rounded-2xl border border-line bg-surface-3/40 p-3.5">
+                    <div className="rounded-xl border border-line bg-surface-3/40 p-3.5">
                       <Switch
                         label="Open results in a new tab"
                         description="When off, results open in the current tab."
@@ -369,13 +369,13 @@ export function WidgetConfigEditor() {
                 ) : (
                   <ul className="space-y-2.5">
                     {quicklinks.links.map((link, index) => (
-                      <li key={link.id} className="rounded-2xl border border-line bg-surface-3/40 p-2.5">
+                      <li key={link.id} className="rounded-xl border border-line bg-surface-3/40 p-2.5">
                         <div className="flex items-start gap-2">
                           <button
                             type="button"
                             onClick={() => setPickerIndex(index)}
                             aria-label={`Change icon for ${link.label || `link ${index + 1}`}`}
-                            className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line bg-[#111118] transition-colors hover:border-accent"
+                            className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-line bg-[#111118] transition-colors hover:border-accent"
                             style={{ color: link.color }}
                           >
                             <IconGlyph icon={link.icon} className="h-5 w-5" emojiClassName="text-[20px]" />
@@ -408,7 +408,7 @@ export function WidgetConfigEditor() {
                             type="button"
                             onClick={() => removeLink(index)}
                             aria-label={`Remove ${link.label || `link ${index + 1}`}`}
-                            className="flex h-10 w-9 flex-none items-center justify-center rounded-xl text-muted transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] hover:text-danger"
+                            className="flex h-10 w-9 flex-none items-center justify-center rounded-lg text-muted transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] hover:text-danger"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -424,7 +424,7 @@ export function WidgetConfigEditor() {
                               style={{ backgroundColor: color }}
                               className={cx(
                                 'h-5 w-5 rounded-md border transition-transform hover:scale-110',
-                                normalizeHex(link.color).toUpperCase() === color ? 'border-white ring-2 ring-accent' : 'border-white/15',
+                                normalizeHex(link.color).toUpperCase() === color ? 'border-white ring-2 ring-accent' : 'border-ink/15',
                               )}
                             />
                           ))}
@@ -464,7 +464,7 @@ export function WidgetConfigEditor() {
                 ) : (
                   <div className="space-y-3">
                     {bookmarks.groups.map((group, groupIndex) => (
-                      <div key={group.id} className="rounded-2xl border border-line bg-surface-3/40 p-3">
+                      <div key={group.id} className="rounded-xl border border-line bg-surface-3/40 p-3">
                         <div className="flex items-center gap-2">
                           <label className="sr-only" htmlFor={`group-name-${groupIndex}`}>
                             Group {groupIndex + 1} name
@@ -481,7 +481,7 @@ export function WidgetConfigEditor() {
                             type="button"
                             onClick={() => removeGroup(groupIndex)}
                             aria-label={`Remove group ${group.name || groupIndex + 1}`}
-                            className="flex h-9 w-9 flex-none items-center justify-center rounded-xl text-muted transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] hover:text-danger"
+                            className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-muted transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] hover:text-danger"
                           >
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -516,7 +516,7 @@ export function WidgetConfigEditor() {
                                 type="button"
                                 onClick={() => removeBookmark(groupIndex, linkIndex)}
                                 aria-label={`Remove bookmark ${link.title || linkIndex + 1}`}
-                                className="flex h-9 w-9 flex-none items-center justify-center rounded-xl text-muted transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] hover:text-danger"
+                                className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-muted transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] hover:text-danger"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -526,7 +526,7 @@ export function WidgetConfigEditor() {
                         <button
                           type="button"
                           onClick={() => addBookmark(groupIndex)}
-                          className="mt-2.5 flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-accent transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)]"
+                          className="mt-2.5 flex h-8 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-accent transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)]"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           Add bookmark
@@ -548,7 +548,7 @@ export function WidgetConfigEditor() {
                     <Field label="Widget title" htmlFor="widget-title">
                       <Input id="widget-title" value={c.title} maxLength={60} onChange={(event) => patch({ title: event.target.value })} />
                     </Field>
-                    <div className="rounded-2xl border border-line bg-surface-3/40 p-3.5">
+                    <div className="rounded-xl border border-line bg-surface-3/40 p-3.5">
                       <p className="text-sm font-semibold text-ink">
                         {c.tasks.length} task{c.tasks.length === 1 ? '' : 's'} · {done} done
                       </p>
@@ -593,7 +593,7 @@ export function WidgetConfigEditor() {
                           type="button"
                           onClick={() => patch({ defaultMinutes: minutes })}
                           className={cx(
-                            'h-8 rounded-lg border px-3 text-xs font-semibold transition-colors',
+                            'h-8 rounded-md border px-3 text-xs font-semibold transition-colors',
                             c.defaultMinutes === minutes ? 'border-accent bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-ink' : 'border-line text-muted hover:text-ink',
                           )}
                         >
@@ -660,7 +660,7 @@ export function WidgetConfigEditor() {
             : null}
 
           {/* A small reminder about live saving vs. explicit Save */}
-          <p className="rounded-xl border border-line bg-surface-3/30 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+          <p className="rounded-lg border border-line bg-surface-3/30 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
             Changes preview on the canvas as you edit and are saved when you press <span className="font-semibold text-ink">Save widget</span>. Cancel
             discards them.
           </p>

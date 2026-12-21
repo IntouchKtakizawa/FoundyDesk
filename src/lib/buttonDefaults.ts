@@ -6,7 +6,7 @@ import type {
   ButtonElement,
   IconRef,
 } from '../types/workspace';
-import { gradientForColor, normalizeHex } from './color';
+import { normalizeHex } from './color';
 import { newId } from './id';
 
 export function createDefaultButtonConfig(): ButtonConfig {
@@ -18,16 +18,16 @@ export function createDefaultButtonConfig(): ButtonConfig {
     appearance: {
       iconColor: '#FFFFFF',
       textColor: '#FFFFFF',
-      background: { type: 'gradient', from: '#FF9A3D', to: '#E05F00', angle: 135 },
+      background: { type: 'glass', tint: '#FF7A00' },
       shape: 'rounded',
       size: 'cozy',
-      radius: 20,
+      radius: 12,
       font: 'Manrope',
       layout: 'stack',
       iconScale: 1,
       showLabel: true,
       border: true,
-      shadow: true,
+      shadow: false,
     },
     action: { type: 'open-url', url: 'https://example.com', target: 'new' },
     advanced: {
@@ -80,19 +80,15 @@ export interface QuickButtonOptions {
 /** Compact helper for templates and "add button" presets. */
 export function quickButtonConfig(options: QuickButtonOptions): Partial<ButtonConfig> {
   const color = normalizeHex(options.color);
-  const gradient = gradientForColor(color);
-  const background: ButtonBackground =
-    options.layout === 'row'
-      ? { type: 'gradient', from: gradient.from, to: gradient.to, angle: 135 }
-      : { type: 'glass', tint: color };
+  const background: ButtonBackground = { type: 'glass', tint: color };
   const appearance: Partial<ButtonAppearance> = {
     iconColor: options.layout === 'row' ? '#FFFFFF' : '#FFFFFF',
     textColor: '#FFFFFF',
     background,
-    shape: options.shape ?? (options.layout === 'row' ? 'pill' : 'rounded'),
+    shape: options.shape ?? 'rounded',
     size: options.layout === 'row' ? 'cozy' : 'cozy',
     layout: options.layout ?? 'stack',
-    radius: 20,
+    radius: 12,
     iconScale: 1,
   };
   const advanced: Partial<ButtonAdvanced> = {
@@ -125,7 +121,7 @@ export const BUTTON_PRESETS: Array<{
       icon: { type: 'lucide', name: 'Globe' },
       appearance: {
         ...createDefaultButtonConfig().appearance,
-        background: { type: 'gradient', from: '#FF9A3D', to: '#E05F00', angle: 135 },
+        background: { type: 'glass', tint: '#FF7A00' },
         layout: 'row',
         shape: 'rounded',
       },
@@ -138,11 +134,11 @@ export const BUTTON_PRESETS: Array<{
     size: { w: 2, h: 2 },
     config: {
       name: 'App tile',
-      description: 'A large, colourful shortcut tile',
+      description: 'A larger shortcut tile',
       icon: { type: 'lucide', name: 'Sparkles' },
       appearance: {
         ...createDefaultButtonConfig().appearance,
-        background: { type: 'gradient', from: '#8B5CF6', to: '#4C1D95', angle: 140 },
+        background: { type: 'glass', tint: '#8B5CF6' },
         layout: 'stack',
       },
       action: { type: 'open-url', url: 'https://example.com', target: 'new' },
@@ -174,7 +170,7 @@ export const BUTTON_PRESETS: Array<{
       icon: { type: 'lucide', name: 'Timer' },
       appearance: {
         ...createDefaultButtonConfig().appearance,
-        background: { type: 'gradient', from: '#34D399', to: '#047857', angle: 140 },
+        background: { type: 'glass', tint: '#10B981' },
         layout: 'stack',
       },
       action: { type: 'start-timer', minutes: 25 },
@@ -190,7 +186,7 @@ export const BUTTON_PRESETS: Array<{
       icon: { type: 'lucide', name: 'ListTodo' },
       appearance: {
         ...createDefaultButtonConfig().appearance,
-        background: { type: 'gradient', from: '#60A5FA', to: '#1D4ED8', angle: 140 },
+        background: { type: 'glass', tint: '#3B82F6' },
         layout: 'stack',
       },
       action: { type: 'launch-app', appId: 'foundytask' },

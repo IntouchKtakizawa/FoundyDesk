@@ -38,11 +38,11 @@ export function CalendarWidget({ config }: WidgetProps<'calendar'>) {
   const isTodayView = view.year === today.getFullYear() && view.month === today.getMonth();
 
   return (
-    <div className="flex h-full w-full flex-col rounded-[22px] border border-white/10 bg-[rgba(14,14,20,0.52)] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_18px_40px_-24px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+    <div className="flex h-full w-full flex-col fd-card p-3.5">
       <div className="flex flex-none items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <CalendarDays className="h-4 w-4 flex-none text-accent" aria-hidden="true" />
-          <h3 className="truncate text-[13px] font-bold tracking-[-0.01em] text-white" aria-live="polite">
+          <CalendarDays className="h-4 w-4 flex-none text-muted" aria-hidden="true" />
+          <h3 className="truncate text-[12.5px] font-medium text-ink" aria-live="polite">
             {monthLabel}
           </h3>
         </div>
@@ -51,7 +51,7 @@ export function CalendarWidget({ config }: WidgetProps<'calendar'>) {
             <button
               type="button"
               onClick={() => setView({ year: today.getFullYear(), month: today.getMonth() })}
-              className="h-7 rounded-lg border border-white/10 bg-white/[0.06] px-2 text-[10.5px] font-bold uppercase tracking-[0.08em] text-white/70 transition-colors hover:bg-white/12 hover:text-white"
+              className="h-7 rounded-md border border-ink/10 bg-ink/[0.06] px-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-ink/70 transition-colors hover:bg-ink/12 hover:text-ink"
             >
               Today
             </button>
@@ -60,7 +60,7 @@ export function CalendarWidget({ config }: WidgetProps<'calendar'>) {
             type="button"
             onClick={() => shift(-1)}
             aria-label="Previous month"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-ink/60 transition-colors hover:bg-ink/10 hover:text-ink"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -68,14 +68,14 @@ export function CalendarWidget({ config }: WidgetProps<'calendar'>) {
             type="button"
             onClick={() => shift(1)}
             aria-label="Next month"
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-ink/60 transition-colors hover:bg-ink/10 hover:text-ink"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      <div className="mt-2.5 grid flex-none grid-cols-7 gap-0.5 text-center text-[10px] font-bold uppercase tracking-[0.06em] text-white/40" aria-hidden="true">
+      <div className="mt-2.5 grid flex-none grid-cols-7 gap-0.5 text-center text-[10px] font-semibold uppercase tracking-[0.06em] text-ink/40" aria-hidden="true">
         {weekdayLabels.map((label) => (
           <span key={label} className="py-1">
             {label.slice(0, 2)}
@@ -97,12 +97,12 @@ export function CalendarWidget({ config }: WidgetProps<'calendar'>) {
               className={cx(
                 'flex aspect-square max-h-9 items-center justify-center self-center justify-self-center rounded-full text-[12px] tabular-nums transition-colors',
                 isToday
-                  ? 'bg-accent font-bold text-accent-fg shadow-[0_6px_16px_-6px_color-mix(in_srgb,var(--accent)_90%,transparent)]'
+                  ? 'bg-accent font-semibold text-accent-fg'
                   : !inMonth
-                    ? 'text-white/20'
+                    ? 'text-ink/20'
                     : isPast
-                      ? 'text-white/40'
-                      : 'font-medium text-white/85',
+                      ? 'text-ink/40'
+                      : 'font-medium text-ink/85',
               )}
             >
               {inMonth ? dayNumber : new Date(view.year, view.month, dayNumber).getDate()}

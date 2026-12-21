@@ -130,7 +130,7 @@ function homeElements(): DeskElement[] {
       { x: 4, y: 4, w: 4, h: 4 },
       {
         title: 'Quick notes',
-        tone: 'amber',
+        tone: 'slate',
         text: 'Welcome to FoundyDesk.\n\nRight-click any button to edit it. Toggle Edit mode to move, resize, and organise everything.\n\nYour changes save automatically.',
       },
     ),
@@ -520,7 +520,7 @@ export function createPageFromTemplate(
 }
 
 export function defaultBackground() {
-  return { type: 'preset' as const, presetId: 'ember-dusk', blur: 0, dim: 18 };
+  return { type: 'preset' as const, presetId: 'graphite', blur: 0, dim: 0 };
 }
 
 export function createDefaultWorkspace(): DashboardPage[] {

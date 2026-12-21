@@ -166,14 +166,14 @@ function BackgroundSheet() {
       </div>
 
       {/* Live preview */}
-      <div className="relative mt-4 h-36 overflow-hidden rounded-2xl border border-line" data-testid="background-preview">
+      <div className="relative mt-4 h-36 overflow-hidden rounded-xl border border-line" data-testid="background-preview">
         <WallpaperLayer background={draft} />
         <div className="absolute inset-x-4 bottom-4 flex items-end gap-2">
-          <span className="h-9 w-24 rounded-xl border border-white/25 bg-white/15 backdrop-blur-md" />
-          <span className="h-9 w-9 rounded-xl border border-white/25 bg-[color-mix(in_srgb,var(--accent)_80%,transparent)]" />
-          <span className="h-9 flex-1 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md" />
+          <span className="h-9 w-24 rounded-lg border border-ink/25 bg-ink/15 backdrop-blur-md" />
+          <span className="h-9 w-9 rounded-lg border border-ink/25 bg-[color-mix(in_srgb,var(--accent)_80%,transparent)]" />
+          <span className="h-9 flex-1 rounded-lg border border-ink/20 bg-ink/10 backdrop-blur-md" />
         </div>
-        <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/80 backdrop-blur-md">
+        <span className="absolute left-3 top-3 rounded-full border border-ink/15 bg-black/35 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.07em] text-ink/80 backdrop-blur-md">
           Preview
         </span>
       </div>
@@ -210,13 +210,13 @@ function BackgroundSheet() {
                     aria-pressed={active}
                     onClick={() => update({ presetId: preset.id })}
                     className={cx(
-                      'group overflow-hidden rounded-2xl border-2 text-left transition-all duration-150',
+                      'group overflow-hidden rounded-xl border-2 text-left transition-all duration-150',
                       active ? 'border-accent shadow-[0_8px_26px_-10px_color-mix(in_srgb,var(--accent)_80%,transparent)]' : 'border-transparent hover:border-line-strong',
                     )}
                   >
                     <span className="block h-16 w-full" style={{ background: preset.css }} aria-hidden="true" />
                     <span className="block bg-surface-2 px-2.5 py-1.5">
-                      <span className="block truncate text-xs font-bold text-ink">{preset.name}</span>
+                      <span className="block truncate text-xs font-semibold text-ink">{preset.name}</span>
                       <span className="block truncate text-[10.5px] text-muted">{preset.mood}</span>
                     </span>
                   </button>
@@ -239,8 +239,8 @@ function BackgroundSheet() {
                   onClick={() => update({ color })}
                   style={{ backgroundColor: color }}
                   className={cx(
-                    'h-8 w-8 rounded-xl border transition-transform hover:scale-110',
-                    draft.color.toUpperCase() === color ? 'border-white ring-2 ring-accent' : 'border-white/15',
+                    'h-8 w-8 rounded-lg border transition-transform hover:scale-110',
+                    draft.color.toUpperCase() === color ? 'border-white ring-2 ring-accent' : 'border-ink/15',
                   )}
                 />
               ))}
@@ -249,7 +249,7 @@ function BackgroundSheet() {
                 aria-label="Custom background colour"
                 value={draft.color}
                 onChange={(event) => update({ color: event.target.value })}
-                className="h-8 w-10 cursor-pointer rounded-xl border border-line bg-transparent p-0.5"
+                className="h-8 w-10 cursor-pointer rounded-lg border border-line bg-transparent p-0.5"
               />
             </div>
           </div>
@@ -265,7 +265,7 @@ function BackgroundSheet() {
                   aria-label="Gradient start colour"
                   value={draft.from}
                   onChange={(event) => update({ from: event.target.value })}
-                  className="h-9 w-12 cursor-pointer rounded-xl border border-line bg-transparent p-0.5"
+                  className="h-9 w-12 cursor-pointer rounded-lg border border-line bg-transparent p-0.5"
                 />
                 <span className="font-mono text-xs text-muted">{draft.from.toUpperCase()}</span>
               </div>
@@ -278,7 +278,7 @@ function BackgroundSheet() {
                   aria-label="Gradient end colour"
                   value={draft.to}
                   onChange={(event) => update({ to: event.target.value })}
-                  className="h-9 w-12 cursor-pointer rounded-xl border border-line bg-transparent p-0.5"
+                  className="h-9 w-12 cursor-pointer rounded-lg border border-line bg-transparent p-0.5"
                 />
                 <span className="font-mono text-xs text-muted">{draft.to.toUpperCase()}</span>
               </div>
@@ -326,7 +326,7 @@ function BackgroundSheet() {
                 />
               </div>
             ) : (
-              <p className="mt-3 flex items-center gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-xs text-muted">
+              <p className="mt-3 flex items-center gap-2 rounded-lg border border-dashed border-line-strong px-3 py-2.5 text-xs text-muted">
                 <ImageIcon className="h-4 w-4 flex-none" aria-hidden="true" />
                 No image chosen yet — upload one to preview it here.
               </p>
@@ -334,7 +334,7 @@ function BackgroundSheet() {
           </div>
         ) : null}
 
-        <div className="grid gap-4 rounded-2xl border border-line bg-surface-3/40 p-3.5 sm:grid-cols-2">
+        <div className="grid gap-4 rounded-xl border border-line bg-surface-3/40 p-3.5 sm:grid-cols-2">
           <Slider label="Blur" value={draft.blur} min={0} max={40} suffix="px" onChange={(blur) => update({ blur })} />
           <Slider label="Dim" value={draft.dim} min={0} max={85} suffix="%" onChange={(dim) => update({ dim })} />
         </div>

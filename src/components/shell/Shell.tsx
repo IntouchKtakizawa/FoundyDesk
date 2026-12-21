@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { BackgroundConfig } from '../../types/workspace';
 import { useWorkspace } from '../../state/WorkspaceContext';
 import { useRuntime } from '../../state/RuntimeContext';
 import { isEditableTarget, matchesShortcut } from '../../lib/keyboard';
@@ -32,6 +33,23 @@ export function Shell() {
   const runtime = useRuntime();
   const { activePage, settings } = workspace;
   const [mobileNav, setMobileNav] = useState(false);
+  // UI preference only: kept outside the workspace document so it never affects backups or undo.
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('foundydesk.sidebar-collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleSidebar = () =>
+    setSidebarCollapsed((value) => {
+      try {
+        window.localStorage.setItem('foundydesk.sidebar-collapsed', value ? '0' : '1');
+      } catch {
+        /* storage unavailable: preference lasts for this session only */
+      }
+      return !value;
+    });
 
   // The key handler is registered once; it reads fresh state through this ref.
   const latest = useRef({ workspace, runtime, activePage });
@@ -163,12 +181,12 @@ export function Shell() {
       data-edit-mode={runtime.editMode ? 'true' : 'false'}
       data-testid="app-shell"
     >
-      <WallpaperLayer background={activePage.background ?? settings.background} />
+      <WallpaperLayer background={themedBackground(activePage.background ?? settings.background, settings.theme)} />
 
-      <Sidebar mobileOpen={mobileNav} onCloseMobile={() => setMobileNav(false)} />
+      <Sidebar mobileOpen={mobileNav} onCloseMobile={() => setMobileNav(false)} collapsed={sidebarCollapsed} />
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <TopBar onOpenNav={() => setMobileNav(true)} />
+        <TopBar onOpenNav={() => setMobileNav(true)} sidebarCollapsed={sidebarCollapsed} onToggleSidebar={toggleSidebar} />
         <main className="relative min-h-0 flex-1" aria-label={`${activePage.name} workspace`}>
           <WorkspaceCanvas />
         </main>
@@ -193,4 +211,15 @@ export function Shell() {
       <ToastHost />
     </div>
   );
+}
+
+/**
+ * The neutral default wallpapers follow the theme (render-only, nothing is saved), so switching to
+ * light does not leave light panels on a dark backdrop. Any other wallpaper is left exactly as chosen.
+ */
+function themedBackground(background: BackgroundConfig, theme: 'dark' | 'light'): BackgroundConfig {
+  if (background.type !== 'preset') return background;
+  if (theme === 'light' && background.presetId === 'graphite') return { ...background, presetId: 'paper' };
+  if (theme === 'dark' && background.presetId === 'paper') return { ...background, presetId: 'graphite' };
+  return background;
 }

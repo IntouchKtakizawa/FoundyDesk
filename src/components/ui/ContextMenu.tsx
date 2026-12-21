@@ -114,10 +114,10 @@ export function ContextMenu({ open, x, y, items, onClose, label, header }: Conte
       onKeyDown={handleKeyDown}
       onContextMenu={(event) => event.preventDefault()}
       style={{ left: position.left, top: position.top }}
-      className="glass-strong fixed z-[70] w-64 origin-top-left animate-scale-in rounded-2xl p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] outline-none"
+      className="glass-strong fixed z-[70] w-64 origin-top-left animate-scale-in rounded-xl p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] outline-none"
     >
       {header ? (
-        <p className="truncate px-2.5 pb-1.5 pt-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">{header}</p>
+        <p className="truncate px-2.5 pb-1.5 pt-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-muted">{header}</p>
       ) : null}
       {items.map((item, index) => (
         <div key={item.id}>
@@ -136,7 +136,7 @@ export function ContextMenu({ open, x, y, items, onClose, label, header }: Conte
               if (!item.disabled) setActiveIndex(index);
             }}
             className={cx(
-              'flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium transition-colors duration-100 outline-none disabled:opacity-40',
+              'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition-colors duration-100 outline-none disabled:opacity-40',
               item.danger
                 ? 'text-danger hover:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--danger)_15%,transparent)]'
                 : 'text-ink hover:bg-surface-3 focus-visible:bg-surface-3',

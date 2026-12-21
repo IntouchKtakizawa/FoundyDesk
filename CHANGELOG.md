@@ -4,7 +4,18 @@ All notable changes to FoundyDesk are documented in this file. The format follow
 
 ## [Unreleased]
 
-_Nothing yet._
+### Changed — UI/UX redesign
+
+- **Design tokens.** `src/index.css` now defines semantic neutral surfaces (`--card`, `--raised`, `--overlay`), text levels (`--ink`, `--ink-2`, `--muted`), a four-step radius scale and two elevation levels. Dark and light themes share the same names. Blur is reserved for overlays (palette, sheets, dialogs); cards are flat.
+- **Light theme works everywhere.** Hard-coded `white/NN` colours in components were moved onto the `ink` token, so widgets, panels and the shell follow the theme. The neutral default wallpaper follows the theme at render time (`graphite` ↔ `paper`); saved wallpapers are never rewritten.
+- **Shell.** Compact 48 px top bar (search trigger, undo/redo, Edit, Add), quiet sidebar with a subtle active state and a collapsible icon rail (preference stored in `localStorage`, not in the workspace document).
+- **Buttons.** Tile style with a faint tinted surface, a coloured icon chip and theme-aware text. `glass` backgrounds now render this way; `solid`, `gradient` and `image` backgrounds still render as saved. New buttons and the starter workspaces use tiles instead of saturated gradients; existing workspaces are not migrated.
+- **Widgets.** All widgets share one card, one title style and neutral controls. Orange is limited to focus, selection and the primary action. Notes tones are a subtle tint.
+- **Edit mode.** Widget controls appear on hover (always visible on touch), the heading becomes "Editing layout", handles and guides use theme tokens.
+- **Command palette.** Compact Raycast-style rows with a quiet active state and inline hints.
+- **Button editor.** Neutral tabs; Tooltip moved into a collapsible "More options" group.
+- **Phones.** Below 560 px the page renders as a reading-order flow (buttons two per row, widgets full width) instead of a scaled grid. Edit mode keeps the grid.
+- **Default look.** Neutral graphite wallpaper, smaller time-based greeting.
 
 ## [1.0.0] — 2026-12-21
 

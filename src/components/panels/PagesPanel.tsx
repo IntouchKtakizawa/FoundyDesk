@@ -96,8 +96,8 @@ function PagesSheet() {
         testId="panel-pages"
       >
         {/* Create */}
-        <section className="rounded-2xl border border-line bg-surface-3/40 p-3.5">
-          <h3 className="text-sm font-bold text-ink">New page</h3>
+        <section className="rounded-xl border border-line bg-surface-3/40 p-3.5">
+          <h3 className="text-sm font-semibold text-ink">New page</h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
             <Field label="Page name" htmlFor="new-page-name">
               <Input
@@ -126,7 +126,7 @@ function PagesSheet() {
                 type="button"
                 onClick={() => setNewIconOpen(true)}
                 aria-label="Choose icon for the new page"
-                className="flex h-10 w-12 items-center justify-center rounded-xl border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
+                className="flex h-10 w-12 items-center justify-center rounded-lg border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
               >
                 <IconGlyph icon={icon} className="h-5 w-5" emojiClassName="text-[20px]" />
               </button>
@@ -154,7 +154,7 @@ function PagesSheet() {
                 key={page.id}
                 data-testid={`page-row-${page.id}`}
                 className={cx(
-                  'flex items-center gap-2 rounded-2xl border p-2 transition-colors',
+                  'flex items-center gap-2 rounded-xl border p-2 transition-colors',
                   current ? 'border-accent/60 bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]' : 'border-line bg-surface-3/30',
                 )}
               >
@@ -163,7 +163,7 @@ function PagesSheet() {
                   onClick={() => setIconTarget(page.id)}
                   aria-label={`Change icon for ${page.name}`}
                   title="Change icon"
-                  className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
+                  className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-line bg-surface-2 text-ink transition-colors hover:border-accent"
                 >
                   <IconGlyph icon={page.icon} className="h-4.5 w-4.5" emojiClassName="text-[19px]" />
                 </button>
@@ -197,7 +197,7 @@ function PagesSheet() {
                     <span>
                       {page.elements.length === 0 ? 'Empty' : `${buttons} button${buttons === 1 ? '' : 's'} · ${widgets} widget${widgets === 1 ? '' : 's'}`}
                     </span>
-                    {current ? <span className="font-bold text-accent">Current page</span> : null}
+                    {current ? <span className="font-semibold text-accent">Current page</span> : null}
                     {page.background ? <span>· Custom wallpaper</span> : null}
                   </p>
                 </div>

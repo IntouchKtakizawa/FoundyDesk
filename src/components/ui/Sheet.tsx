@@ -45,19 +45,19 @@ export function Sheet({ open, onClose, title, subtitle, icon, children, width = 
         tabIndex={-1}
         data-testid={testId}
         className={cx(
-          'relative flex h-full w-full flex-col outline-none sm:m-3 sm:h-[calc(100%-1.5rem)] sm:rounded-[26px]',
-          'glass-strong border-line shadow-[0_30px_80px_-20px_rgba(0,0,0,0.65)] animate-slide-in',
+          'relative flex h-full w-full flex-col outline-none sm:m-3 sm:h-[calc(100%-1.5rem)] sm:rounded-xl',
+          'glass-strong border-line shadow-[var(--shadow-2)] animate-slide-in',
           WIDTH_CLASSES[width],
         )}
       >
         <header className="flex items-start gap-3 border-b border-line px-5 py-4 sm:px-6">
           {icon ? (
-            <div className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-accent">
+            <div className="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-ink/[0.07] text-ink-2">
               {icon}
             </div>
           ) : null}
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-bold tracking-[-0.01em] text-ink">{title}</h2>
+            <h2 className="truncate text-base font-semibold tracking-[-0.01em] text-ink">{title}</h2>
             {subtitle ? <p className="mt-0.5 text-xs leading-relaxed text-muted">{subtitle}</p> : null}
           </div>
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close panel" className="-mr-1 -mt-1">

@@ -12,9 +12,9 @@ const BROWSER_STEPS: { name: string; steps: string }[] = [
 
 function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-line bg-surface-3/40 p-4">
-      <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-accent" aria-hidden="true">
+    <section className="rounded-xl border border-line bg-surface-3/40 p-4">
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
+        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-ink/[0.07] text-ink-2" aria-hidden="true">
           {icon}
         </span>
         {title}
@@ -83,13 +83,13 @@ export function HelpPanel() {
           </p>
           <div className="mt-2 space-y-2">
             {BROWSER_STEPS.map((item) => (
-              <div key={item.name} className="rounded-xl border border-line bg-surface-2/60 px-3 py-2">
-                <p className="text-xs font-bold text-ink">{item.name}</p>
+              <div key={item.name} className="rounded-lg border border-line bg-surface-2/60 px-3 py-2">
+                <p className="text-xs font-semibold text-ink">{item.name}</p>
                 <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.steps}</p>
               </div>
             ))}
           </div>
-          <p className="rounded-xl border border-line bg-surface-2/60 px-3 py-2 text-xs leading-relaxed">
+          <p className="rounded-lg border border-line bg-surface-2/60 px-3 py-2 text-xs leading-relaxed">
             <span className="font-semibold text-ink">Replacing the browser’s New Tab page</span> isn’t something a website can do on its own. That needs a
             browser extension (for example an extension that redirects new tabs to this address). FoundyDesk doesn’t ship one yet, so we won’t pretend
             otherwise.

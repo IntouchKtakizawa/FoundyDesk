@@ -279,7 +279,7 @@ export function CommandPalette() {
         aria-label="Command palette"
         tabIndex={-1}
         data-testid="command-palette"
-        className="glass-strong relative flex max-h-[72vh] w-full max-w-[640px] animate-scale-in flex-col overflow-hidden rounded-[24px] shadow-[0_36px_90px_-18px_rgba(0,0,0,0.75)] outline-none"
+        className="glass-strong relative flex max-h-[72vh] w-full max-w-[640px] animate-scale-in flex-col overflow-hidden rounded-xl shadow-[var(--shadow-2)] outline-none"
       >
         {/* Search field */}
         <div className="flex flex-none items-center gap-3 border-b border-line px-4 py-3.5 sm:px-5">
@@ -331,7 +331,7 @@ export function CommandPalette() {
                 inputRef.current?.focus();
               }}
               aria-label="Clear search"
-              className="flex h-7 w-7 flex-none items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-3 hover:text-ink"
+              className="flex h-7 w-7 flex-none items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-3 hover:text-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -354,7 +354,7 @@ export function CommandPalette() {
               const active = index === boundedIndex;
               return (
                 <div key={item.id}>
-                  {showGroup ? <p className="px-3 pb-1 pt-2.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted">{item.group}</p> : null}
+                  {showGroup ? <p className="px-2.5 pb-1 pt-3 text-[11px] font-medium text-muted">{item.group}</p> : null}
                   <div
                     id={`command-item-${index}`}
                     role="option"
@@ -366,21 +366,21 @@ export function CommandPalette() {
                     }}
                     onClick={() => choose(item)}
                     className={cx(
-                      'flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-100',
-                      active ? 'bg-[color-mix(in_srgb,var(--accent)_18%,transparent)] text-ink' : 'text-ink/85 hover:bg-surface-3',
+                      'flex cursor-pointer items-center gap-3 rounded-md px-2.5 py-1.5 text-left transition-colors duration-100',
+                      active ? 'bg-ink/[0.08] text-ink' : 'text-ink/85',
                     )}
                   >
                     <span
                       className={cx(
-                        'flex h-8 w-8 flex-none items-center justify-center rounded-lg',
-                        active ? 'bg-accent text-accent-fg' : 'bg-surface-3 text-muted',
+                        'flex h-7 w-7 flex-none items-center justify-center rounded-md bg-ink/[0.06]',
+                        active ? 'text-ink' : 'text-muted',
                       )}
                     >
                       {item.icon}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] font-semibold">{item.label}</span>
-                      {item.hint ? <span className="block truncate text-[11.5px] text-muted">{item.hint}</span> : null}
+                    <span className="flex min-w-0 flex-1 items-baseline gap-2">
+                      <span className="flex-none truncate text-[13.5px] font-medium">{item.label}</span>
+                      {item.hint ? <span className="min-w-0 truncate text-[12px] text-muted">{item.hint}</span> : null}
                     </span>
                     {active ? <CornerDownLeft className="h-3.5 w-3.5 flex-none text-muted" aria-hidden="true" /> : null}
                   </div>

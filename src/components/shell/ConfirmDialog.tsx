@@ -26,16 +26,16 @@ function ConfirmInner({ title, message, confirmLabel, cancelLabel, tone = 'defau
         aria-describedby="confirm-message"
         tabIndex={-1}
         data-testid="confirm-dialog"
-        className="glass-strong relative w-full max-w-[400px] animate-scale-in rounded-[26px] p-5 shadow-[0_30px_80px_-18px_rgba(0,0,0,0.75)] outline-none"
+        className="glass-strong relative w-full max-w-[400px] animate-scale-in rounded-xl p-5 shadow-[var(--shadow-2)] outline-none"
       >
         <div className="flex items-start gap-3.5">
           {tone === 'danger' ? (
-            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--danger)_16%,transparent)] text-danger">
+            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--danger)_16%,transparent)] text-danger">
               <TriangleAlert className="h-5 w-5" aria-hidden="true" />
             </span>
           ) : null}
           <div className="min-w-0 flex-1">
-            <h2 id="confirm-title" className="text-base font-bold tracking-[-0.01em] text-ink">
+            <h2 id="confirm-title" className="text-base font-semibold tracking-[-0.01em] text-ink">
               {title}
             </h2>
             <p id="confirm-message" className="mt-1.5 text-[13px] leading-relaxed text-muted">
