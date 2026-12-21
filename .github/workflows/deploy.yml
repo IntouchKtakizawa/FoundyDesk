@@ -79,8 +79,10 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
-          # Turn Pages on (Source: GitHub Actions) if it is not enabled yet,
-          # so the first run deploys without a manual settings change.
+          # Ask GitHub to enable Pages (Source: GitHub Actions) if it is not on
+          # yet. The default GITHUB_TOKEN usually cannot create a Pages site, so
+          # a repository admin may need to enable Pages once under
+          # Settings -> Pages -> Source: GitHub Actions, then re-run the workflow.
           enablement: true
 
       - name: Upload Pages artifact
