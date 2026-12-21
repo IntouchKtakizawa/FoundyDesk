@@ -1,0 +1,97 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Allow only one concurrent deployment, skipping runs queued between the
+# in-progress and latest queued run. Do not cancel an in-progress deployment.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Check, test, build, and smoke-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Unit and integration tests
+        run: npm run test
+
+      - name: Build for GitHub Pages
+        # BASE_PATH is read by vite.config.ts (see .env.example). For a custom
+        # domain or a user site (you.github.io), change this to '/'.
+        # Optional repository Variables named VITE_*_URL supply DevFoundy app
+        # defaults; unset variables simply resolve to an empty string.
+        env:
+          BASE_PATH: /FoundyDesk/
+          VITE_FOUNDYTASK_URL: ${{ vars.VITE_FOUNDYTASK_URL }}
+          VITE_FOUNDYFOCUS_URL: ${{ vars.VITE_FOUNDYFOCUS_URL }}
+          VITE_FOUNDYFLOW_URL: ${{ vars.VITE_FOUNDYFLOW_URL }}
+          VITE_FOUNDYCANVAS_URL: ${{ vars.VITE_FOUNDYCANVAS_URL }}
+          VITE_DEVFOUNDY_ACADEMY_URL: ${{ vars.VITE_DEVFOUNDY_ACADEMY_URL }}
+          VITE_STAGEWRITE_STUDIO_URL: ${{ vars.VITE_STAGEWRITE_STUDIO_URL }}
+          VITE_FOUNDYOS_URL: ${{ vars.VITE_FOUNDYOS_URL }}
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end smoke tests (headless)
+        # playwright.config.ts starts `vite preview` (with BASE_PATH set) and
+        # serves the production build produced in the previous step.
+        env:
+          BASE_PATH: /FoundyDesk/
+        run: npx playwright test
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
